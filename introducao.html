@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Introdução à programação para tablets Android com o Android Studio">
+        <meta name="description" content="Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish">
       
       
         <meta name="author" content="Serge Tahé">
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -367,14 +369,14 @@
   
   
     <li class="md-nav__item">
-      <a href="como-funciona-a-aplicacao.html" class="md-nav__link">
+      <a href="funcionamento-da-aplicacao.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Como funciona a aplicação
+    3. Funcionamento da aplicação
   
 
     
@@ -394,14 +396,14 @@
   
   
     <li class="md-nav__item">
-      <a href="o-servico-web-j2ee-para-agendamentos.html" class="md-nav__link">
+      <a href="o-servico-web-j2ee-para-marcacao-de-consultas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. O Serviço Web J2EE para Agendamentos
+    4. O serviço web J2EE para marcação de consultas
   
 
     
@@ -421,14 +423,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-net-do-servico-de-agendamento-j2ee.html" class="md-nav__link">
+      <a href="clientes-net-do-servico-j2ee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Clientes .NET do serviço de agendamento J2EE
+    5. Clientes .NET do serviço J2EE de compromissos
   
 
     
@@ -448,14 +450,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-flex-para-o-servico-de-marcacao-de-consultas-jee.html" class="md-nav__link">
+      <a href="clientes-flex-do-servico-jee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Clientes Flex para o Serviço de Marcação de Consultas JEE
+    6. Clientes Flex do serviço JEE de compromissos
   
 
     
@@ -513,33 +515,33 @@
 
 
 <h1 id="1-introducao">1. <span style="color: #365f91">Introdução</span></h1>
-<p>O PDF deste documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAm4wNo6aAnS5Jls42ZhgJSAbZ4rTu2C_OWfg3SHd6wg2E?e=vAu1iC">AQUI</a>|.</p>
-<p>Os exemplos deste documento estão disponíveis |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQDR6WzcJOsbTqii7eOXuA2zAbCPOLuFiRhw1Mc-obGTR1w?e=xWLsjG">AQUI</a>|.</p>
-<p>O texto a seguir refere-se aos seguintes documentos:</p>
-<p><strong>[ref1]</strong>: [<a href="https://stahe.github.io/pt-javaee-juin-2012/"><u><span style="color: #0563c1">https://stahe.github.io/pt-javaee-juin-2012/</span></u></a>] - um curso sobre Java EE</p>
-<p><strong>[ref2]</strong>: [<a href="https://stahe.github.io/pt-jpa-juin-2007/"><u><span style="color: #0563c1">https://stahe.github.io/pt-jpa-juin-2007/</span></u></a>] - um curso sobre JPA</p>
-<p>Por conveniência, estas referências são doravante designadas por [<a href="https://stahe.github.io/pt-javaee-juin-2012/"><u><span style="color: #0563c1">ref1</span></u></a>] e [<a href="https://stahe.github.io/pt-jpa-juin-2007/"><u><span style="color: #0563c1">ref2</span></u></a>].</p>
-<p>Este tutorial tem como objetivo demonstrar os passos envolvidos na criação e implementação de um serviço web J2EE utilizando o IDE NetBeans 6.5 e o servidor de aplicações GlassFish que o acompanha. Além disso, apresentamos vários clientes para este serviço web: clientes Java, C#, ASP.NET e Flex.</p>
+<p>O PDF deste documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAm4wNo6aAnS5Jls42ZhgJSAbZ4rTu2C_OWfg3SHd6wg2E?e=VAah48">AQUI</a>|.</p>
+<p>Os exemplos deste documento estão disponíveis |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQDR6WzcJOsbTqii7eOXuA2zAbCPOLuFiRhw1Mc-obGTR1w?e=g9vZgW">AQUI</a>|.</p>
+<p>O texto que se segue faz referência aos seguintes documentos:</p>
+<p><strong>[ref1]</strong>: [<a href="https://stahe.github.io/pt-javaee-juin-2012/"><u><span style="color: #000080">Introdução ao Java EE com o IDE NetBeans e o servidor de aplicações GlassFish (2012)</span></u></a>] — um curso de Java EE</p>
+<p><strong>[ref2]</strong>: [<a href="https://stahe.github.io/pt-jpa-juin-2007/"><u><span style="color: #000080">Persistência em Java 5 através da prática (2007)</span></u></a>] — um curso JPA</p>
+<p>Por uma questão de facilidade, estas referências passam a ser designadas por [ref1] e [ref2].</p>
+<p>Este tutorial tem como objetivo mostrar os passos necessários para a criação e implementação de um serviço web J2EE utilizando o NetBeans 6.5 IDE e o servidor de aplicações GlassFish que o acompanha. Além disso, apresentamos vários clientes para este serviço web: clientes Java, C#, Asp.Net e Flex.</p>
 <p>As ferramentas utilizadas são:</p>
 <ul>
-<li>o SGBD MySQL 5 [<a href="http://www.mysql.com/"><u><span style="color: #0563c1">http://www.mysql.com/</span></u></a>]</li>
-<li>o IDE NetBeans 6.5 [<a href="http://www.netbeans.org/"><u><span style="color: #0563c1">http://www.netbeans.org/</span></u></a>]</li>
-<li>o IDE Visual Studio Express 2008 SP1 (C# e Web) [<a href="http://www.microsoft.com/Express/"><u><span style="color: #0563c1">http://www.microsoft.com/Express/</span></u></a>]</li>
-<li>o IDE Adobe Flex Builder 3 [<a href="https://www.adobe.com/cfusion/tdrc/index.cfm?loc=fr_fr&amp;product=flex"><u><span style="color: #0563c1">https://www.adobe.com/cfusion/tdrc/index.cfm?loc=fr_fr&amp;product=flex</span></u></a>]</li>
-<li>o servidor Apache da ferramenta Wamp [<a href="http://www.wampserver.com/"><u><span style="color: #0563c1">http://www.wampserver.com/</span></u></a>]</li>
-<li>Adobe Flash Player: [<a href="http://www.adobe.com/fr/products/flashplayer/"><u><span style="color: #0563c1">http://www.adobe.com/fr/products/flashplayer/</span></u></a>]</li>
+<li>o SGBD MySQL 5 [http://www.mysql.com/]</li>
+<li>o IDE NetBeans 6.5 [http://www.netbeans.org/]</li>
+<li>o IDE Visual Studio Express 2008 SP1 (C# e Web) [http://www.microsoft.com/Express/]</li>
+<li>IDE Adobe Flex Builder 3 [https://www.adobe.com/cfusion/tdrc/index.cfm?loc=fr_fr&amp;product=flex]</li>
+<li>o servidor Apache da ferramenta Wamp [http://www.wampserver.com/]</li>
+<li>Adobe Flash Player: [http://www.adobe.com/fr/products/flashplayer/]</li>
 </ul>
-<p>O código não é explicado em pormenor. Por conseguinte, este tutorial destina-se a quem já tenha alguma experiência prévia com o NetBeans, Java EE, EJB 3 e JPA. Todos os elementos utilizados neste tutorial são explicados em [<a href="https://stahe.github.io/pt-javaee-juin-2012/"><u><span style="color: #0563c1">ref1</span></u></a>] e [<a href="https://stahe.github.io/pt-jpa-juin-2007/"><u><span style="color: #0563c1">ref2</span></u></a>], mas não necessariamente no próprio tutorial.</p>
-<p>O tutorial vem com um ficheiro <em>zip</em> que contém os seguintes itens:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000008620000027CABBEEA51.png" width="680" height="202" style="display:inline-block; margin:4px;width:17.997cm;height:5.334cm;" class="odt-zoomable" data-zoom-src="images/10000000000008620000027CABBEEA51.png" /></td></tr></table>
+<p>O código não é explicado ao pormenor. Por isso, este tutorial destina-se a pessoas com alguma experiência prévia com o NetBeans, Java EE, EJB3 e JPA.  Todos os elementos utilizados neste tutorial são explicados em [<a href="https://stahe.github.io/pt-javaee-juin-2012/">ref1</a>] e [<a href="https://stahe.github.io/pt-jpa-juin-2007/">ref2</a>], mas não necessariamente no próprio tutorial.</p>
+<p>O tutorial é acompanhado por um ficheiro <em>zip</em> que contém os seguintes elementos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000008620000027CABBEEA51.png" width="680" height="202" style="display:inline-block; margin:4px;width:17.997cm;height:5.332cm;" class="odt-zoomable" data-zoom-src="images/10000000000008620000027CABBEEA51.png" /></td></tr></table>
 
 <ul>
 <li>[1]: o conteúdo do ficheiro zip</li>
-<li>[2]: o serviço web JEE na forma de um arquivo <em>EAR</em></li>
-<li>[3]: um conjunto de projetos NetBeans 6.5 concebidos para construir progressivamente o serviço web JEE</li>
-<li>[4]: clientes .NET para o serviço JEE — um cliente C# e dois clientes ASP.NET/C#</li>
-<li>[5]: os clientes Flex 3 para o serviço JEE</li>
-<li>[6]: o script para criar a base de dados utilizada pela aplicação</li>
+<li>[2]: o serviço web JEE na forma de um arquivo <em>ear</em></li>
+<li>[3]: um conjunto de projetos NetBeans 6.5 destinados a construir progressivamente o serviço web JEE</li>
+<li>[4]: clientes .NET do serviço JEE — um cliente C# e dois clientes ASP.NET / C#</li>
+<li>[5]: os clientes Flex 3 do serviço JEE</li>
+<li>[6]: o script de criação da base de dados utilizada pela aplicação</li>
 </ul>
 
 

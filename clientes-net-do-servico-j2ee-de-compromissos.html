@@ -6,19 +6,19 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Introdução à programação para tablets Android com o Android Studio">
+        <meta name="description" content="Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish">
       
       
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-webservice-netbeans-glassfish-fev-2009/clientes-net-do-servico-de-agendamento-j2ee.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-webservice-netbeans-glassfish-fev-2009/clientes-net-do-servico-j2ee-de-compromissos.html">
       
       
-        <link rel="prev" href="o-servico-web-j2ee-para-agendamentos.html">
+        <link rel="prev" href="o-servico-web-j2ee-para-marcacao-de-consultas.html">
       
       
-        <link rel="next" href="clientes-flex-para-o-servico-de-marcacao-de-consultas-jee.html">
+        <link rel="next" href="clientes-flex-do-servico-jee-de-compromissos.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>5. Clientes .NET do serviço de agendamento J2EE - Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish</title>
+        <title>5. Clientes .NET do serviço J2EE de compromissos - Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#5-clientes-net-do-servico-de-agendamento-j2ee" class="md-skip">
+        <a href="#5-clientes-net-do-servico-j2ee-de-compromissos" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              5. Clientes .NET do serviço de agendamento J2EE
+              5. Clientes .NET do serviço J2EE de compromissos
             
           </span>
         </div>
@@ -357,14 +359,14 @@
   
   
     <li class="md-nav__item">
-      <a href="como-funciona-a-aplicacao.html" class="md-nav__link">
+      <a href="funcionamento-da-aplicacao.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Como funciona a aplicação
+    3. Funcionamento da aplicação
   
 
     
@@ -384,14 +386,14 @@
   
   
     <li class="md-nav__item">
-      <a href="o-servico-web-j2ee-para-agendamentos.html" class="md-nav__link">
+      <a href="o-servico-web-j2ee-para-marcacao-de-consultas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. O Serviço Web J2EE para Agendamentos
+    4. O serviço web J2EE para marcação de consultas
   
 
     
@@ -427,7 +429,7 @@
   <span class="md-ellipsis">
     
   
-    5. Clientes .NET do serviço de agendamento J2EE
+    5. Clientes .NET do serviço J2EE de compromissos
   
 
     
@@ -438,14 +440,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="clientes-net-do-servico-de-agendamento-j2ee.html" class="md-nav__link md-nav__link--active">
+      <a href="clientes-net-do-servico-j2ee-de-compromissos.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Clientes .NET do serviço de agendamento J2EE
+    5. Clientes .NET do serviço J2EE de compromissos
   
 
     
@@ -518,14 +520,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-flex-para-o-servico-de-marcacao-de-consultas-jee.html" class="md-nav__link">
+      <a href="clientes-flex-do-servico-jee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Clientes Flex para o Serviço de Marcação de Consultas JEE
+    6. Clientes Flex do serviço JEE de compromissos
   
 
     
@@ -582,97 +584,97 @@
 
 
 
-<h1 id="5-clientes-net-do-servico-de-agendamento-j2ee">5. <span style="color: #365f91">Clientes .NET do serviço de agendamento J2EE</span></h1>
+<h1 id="5-clientes-net-do-servico-j2ee-de-compromissos">5. <span style="color: #365f91"><strong>Clientes .NET do serviço J2EE de compromissos</strong></span></h1>
 <h2 id="51-um-cliente-c-2008">5.1. <span style="color: #4f81bd">Um cliente C# 2008</span></h2>
-<p>Vamos agora assumir que o serviço web anterior está disponível e ativo. Um serviço web pode ser utilizado por clientes escritos em várias linguagens. Aqui, vamos escrever um cliente de consola em C# para apresentar a lista de médicos.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000056900000114A2B5166B.png" width="680" height="136" style="display:inline-block; margin:4px;width:17.997cm;height:3.586cm;" class="odt-zoomable" data-zoom-src="images/100000000000056900000114A2B5166B.png" /></td></tr></table>
+<p>Partimos agora do princípio de que o serviço web anterior está disponível e ativo. Um serviço web pode ser utilizado por clientes que podem ser escritos em diferentes linguagens. Propomos aqui escrever um cliente de consola em C# para apresentar a lista de médicos.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000056900000114A2B5166B.png" width="680" height="136" style="display:inline-block; margin:4px;width:17.997cm;height:3.586cm;" class="odt-zoomable" data-zoom-src="images/100000000000056900000114A2B5166B.png" /></td></tr></table>
 
-<p>Vamos começar por criar o projeto em C#:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004BC0000018B0C755C28.png" width="606" height="198" style="display:inline-block; margin:4px;width:16.034cm;height:5.226cm;" class="odt-zoomable" data-zoom-src="images/10000000000004BC0000018B0C755C28.png" /></td></tr></table>
+<p>Comecemos por criar o projeto em C#:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004BC0000018B0C755C28.png" width="606" height="198" style="display:inline-block; margin:4px;width:16.034cm;height:5.226cm;" class="odt-zoomable" data-zoom-src="images/10000000000004BC0000018B0C755C28.png" /></td></tr></table>
 
-<p>Criamos uma aplicação de consola [1] chamada [ListeDesMedecins] [2]. Em [3], criamos uma referência a um serviço web. Esta ferramenta é semelhante à utilizada no NetBeans: cria um proxy local para o serviço web remoto.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000038200000265A6BAF937.png" width="449" height="307" style="display:inline-block; margin:4px;width:11.88cm;height:8.11cm;" class="odt-zoomable" data-zoom-src="images/100000000000038200000265A6BAF937.png" /></td></tr></table>
+<p>Criamos uma aplicação de consola [1] denominada [ListeDesMedecins] [2]. No [3], criamos uma referência a um serviço web. Esta ferramenta é semelhante à utilizada no NetBeans: cria um proxy local do serviço web remoto.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000038200000265A6BAF937.png" width="449" height="307" style="display:inline-block; margin:4px;width:11.88cm;height:8.11cm;" class="odt-zoomable" data-zoom-src="images/100000000000038200000265A6BAF937.png" /></td></tr></table>
 
 <ul>
-  <li>Em [1], especifique o URI do ficheiro WSDL do serviço web (ver Secção<a href="#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a>).
+  <li>No [1], indica-se a URI do ficheiro WSDL do serviço web (ver parágrafo<a href="o-servico-web-j2ee-para-marcacao-de-consultas.html#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a>).
   </li>
-  <li>Em [2], solicitamos ao assistente que identifique os serviços web expostos neste URI
+  <li>no [2], solicita-se ao assistente que identifique os serviços web expostos nesta URI
   </li>
-  <li>Em [3], o serviço web encontrado é apresentado e, em [4], os métodos que este expõe.
+  <li>em [3], o serviço web encontrado e, em [4], os métodos que este expõe.
   </li>
-  <li>Em [5], especifique o namespace no qual as classes proxy C devem ser geradas
+  <li>em [5], especifica-se em que espaço de nomes as classes do proxy C devem ser geradas
   </li>
-  <li>Em [6], o proxy C é gerado.
+  <li>em [6], gera-se o proxy C.
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002BD000001294B73A821.png" width="351" height="149" style="display:inline-block; margin:4px;width:9.275cm;height:3.93cm;" class="odt-zoomable" data-zoom-src="images/10000000000002BD000001294B73A821.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002BD000001294B73A821.png" width="351" height="149" style="display:inline-block; margin:4px;width:9.275cm;height:3.93cm;" class="odt-zoomable" data-zoom-src="images/10000000000002BD000001294B73A821.png" /></td></tr></table>
 
 <ul>
-  <li>Em [1], a referência Web que acabámos de criar. Clique duas vezes nela.
+  <li>no [1], a referência web que acabámos de criar. Cliquemos duas vezes nela.
   </li>
-  <li>Em [2], o explorador de objetos aberto ao clicar duas vezes.
+  <li>em [2], o explorador de objetos aberto pelo duplo clique.
   </li>
-  <li>Em [3], selecione o namespace [ListeDesMedecins.Ws.RdvMedecins], que é o namespace do proxy C gerado. O primeiro termo [ListeDesMedecins] é o namespace padrão da aplicação C# criada (nomeámos-a <i>ListeDesMedecins</i>). O segundo termo [Ws.RdvMedecins] é o namespace que atribuímos ao proxy C no assistente. Em última análise, os objetos do proxy C pertencem ao namespace [ListeDesMedecins.Ws.RdvMedecins].
+  <li>em [3], selecionamos o espaço de nomes [ListeDesMedecins.Ws.RdvMedecins], que é o espaço de nomes do proxy C gerado. O primeiro termo, [ListeDesMedecins], é o espaço de nomes predefinido da aplicação C# criada (a que chamámos <i>ListeDesMedecins</i>). O segundo termo, [Ws.Rdvmedecins], é o espaço de nomes que atribuímos ao proxy C no assistente. Por fim, os objetos do proxy C pertencem ao espaço de nomes [ListeDesMedecins.Ws.RdvMedecins].
   </li>
   <li>Em [4], os objetos do proxy C gerado
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000050B00000117DAF64751.png" width="646" height="140" style="display:inline-block; margin:4px;width:17.08cm;height:3.692cm;" class="odt-zoomable" data-zoom-src="images/100000000000050B00000117DAF64751.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000050B00000117DAF64751.png" width="646" height="140" style="display:inline-block; margin:4px;width:17.08cm;height:3.692cm;" class="odt-zoomable" data-zoom-src="images/100000000000050B00000117DAF64751.png" /></td></tr></table>
 
 <ul>
   <li>em [5], [WsDaoJpaClient] é a classe que implementa localmente os métodos do serviço web remoto.
   </li>
-  <li>Em [6], os métodos da classe [WsDaoJpaClient].  Aqui encontramos os métodos do serviço web remoto, tais como o método <i>getAllClients </i>em [7].
+  <li>em [6], os métodos da classe [WsDaoJpaClient].  Aqui encontram-se os métodos do serviço web remoto, como, por exemplo, o método <i>getAllClients </i>em [7].
   </li>
 </ul>
 
-<p>Vamos examinar o código das entidades geradas:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000016C000000BFAEAAB231.png" width="182" height="96" style="display:inline-block; margin:4px;width:4.815cm;height:2.528cm;" class="odt-zoomable" data-zoom-src="images/100000000000016C000000BFAEAAB231.png" /></td></tr></table>
+<p>Analisemos o código das entidades geradas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016C000000BFAEAAB231.png" width="182" height="96" style="display:inline-block; margin:4px;width:4.815cm;height:2.528cm;" class="odt-zoomable" data-zoom-src="images/100000000000016C000000BFAEAAB231.png" /></td></tr></table>
 
-<p>No [1] acima, solicitamos a visualização do código da classe [client]:</p>
+<p>No [1] acima, solicita-se a visualização do código da classe [client]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <a id="client-csharp-classe-client"></a><span style="color:#2b91af">client</span> : <span style="color:#2b91af">personne</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <span id="client-csharp-classe-client" name="client-csharp-classe-client" class="odt-bookmark-anchor"></span><span style="color:#2b91af">client</span> : <span style="color:#2b91af">personne</span> {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">personne</span> : <span style="color:#0000ff">object</span>, System.ComponentModel.<span style="color:#2b91af">INotifyPropertyChanged</span> {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    ...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">long</span> id {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">       ...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>Acima, incluímos apenas o código necessário para o nosso estudo.</p>
+<p>Acima, mantivemos apenas o código necessário para a nossa análise.</p>
 <ul>
-  <li>linha 2: a classe [customer] deriva da classe [person], tal como no serviço web.
+  <li>linha 2: a classe [client] deriva da classe [personne], tal como no serviço web.
   </li>
-  <li>linha 8: uma propriedade pública da classe [pessoa]
+  <li>linha 8: uma propriedade pública da classe [personne]
   </li>
 </ul>
 
-<p>O que notamos é que o código gerado não segue as convenções de codificação padrão do C#. Os nomes das classes e das propriedades públicas devem começar com uma letra maiúscula.</p>
+<p>O que se verifica é que o código gerado não respeita as normas habituais de codificação do C#. Os nomes das classes e das propriedades públicas deveriam começar por maiúscula.</p>
 <p>Voltemos à nossa aplicação C#:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000049E000001115CB50FC5.png" width="591" height="137" style="display:inline-block; margin:4px;width:15.637cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/100000000000049E000001115CB50FC5.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000049E000001115CB50FC5.png" width="591" height="137" style="display:inline-block; margin:4px;width:15.637cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/100000000000049E000001115CB50FC5.png" /></td></tr></table>
 
 <p>[Program.cs] [1] é a classe de teste. O seu código é o seguinte:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> ListeDesMedecins.Ws.RdvMedecins;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> <span style="color:#2b91af">Client</span> = ListeDesMedecins.Ws.RdvMedecins.<span style="color:#2b91af">client</span>;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> ListeDesMedecins {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">class</span> <span style="color:#2b91af">Program</span> {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">static</span> <span style="color:#0000ff">void</span> Main(<span style="color:#0000ff">string</span>[] args) {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">try</span> {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                // client [dao] layer instantiation</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                // instanciação da camada [dao] do cliente</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#2b91af">WsDaoJpaClient</span> dao = <span style="color:#0000ff">new</span> <span style="color:#2b91af">WsDaoJpaClient</span>();</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                // list of doctors</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                // lista de médicos</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">foreach</span> (<span style="color:#2b91af">Client</span> client <span style="color:#0000ff">in</span> dao.getAllClients()) {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#2b91af">String</span>.Format(<span style="color:#a31515">&quot;{0} {1} {2}&quot;</span>, client.titre, client.prenom, client.nom));</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                }</span></span>
@@ -684,75 +686,75 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>Na linha 12, é utilizada a classe [Client] do proxy C, apesar de termos acabado de ver que, na realidade, se chamava [client]. É a declaração na linha 3 que nos permite utilizar [Client] em vez de [client]. Isto permite-nos cumprir a convenção de nomenclatura de classes. Ainda na linha 12, o método [getAllClients] é utilizado porque é assim que se chama no proxy C. A norma de codificação C# exigiria que se chamasse [GetAllClients].</p>
-<p>A execução do programa anterior [1] produz os resultados apresentados em [2].</p>
-<h2 id="52-um-primeiro-cliente-aspnet-2008">5.2. <span style="color: #4f81bd">Um primeiro cliente ASP.NET 2008</span></h2>
+<p>Na linha 12, é utilizada a classe [Client] do proxy C, quando acabámos de ver que, na realidade, se chamava [client]. É a declaração da linha 3 que nos permite utilizar [Client] em vez de [client]. Isto permite-nos respeitar a norma de codificação dos nomes das classes. Ainda na linha 12, o método [getAllClients] é utilizado porque é assim que se chama no proxy C. A norma de codificação C# exigiria que se chamasse [GetAllClients].</p>
+<p>A execução do programa [1] anterior produz os resultados apresentados em [2].</p>
+<h2 id="52-um-primeiro-cliente-aspnet-2008">5.2. <span style="color: #4f81bd"><strong>Um primeiro cliente ASP.NET 2008</strong></span></h2>
 <p>Vamos agora escrever um primeiro cliente ASP.NET / C# para apresentar a lista de clientes.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000055D0000011B7771940E.png" width="680" height="140" style="display:inline-block; margin:4px;width:17.997cm;height:3.709cm;" class="odt-zoomable" data-zoom-src="images/100000000000055D0000011B7771940E.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000055D0000011B7771940E.png" width="680" height="140" style="display:inline-block; margin:4px;width:17.997cm;height:3.709cm;" class="odt-zoomable" data-zoom-src="images/100000000000055D0000011B7771940E.png" /></td></tr></table>
 
 <p>Nesta arquitetura, existem dois servidores web:</p>
 <ul>
   <li>aquele que executa o serviço web remoto
   </li>
-  <li>aquele que executa o cliente ASP.NET para o serviço web remoto
+  <li>aquele que executa o cliente ASP.NET do serviço web remoto
   </li>
 </ul>
 
-<p>Iremos criar o projeto Web do cliente ASP.NET utilizando o Visual Web Express 2008 <strong>SP1</strong>. A secção seguinte mostra como criar o mesmo projeto caso não disponha do Visual Web Express 2008 <strong>SP1</strong>.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004BF0000019C2B68DEC9.png" width="608" height="206" style="display:inline-block; margin:4px;width:16.074cm;height:5.45cm;" class="odt-zoomable" data-zoom-src="images/10000000000004BF0000019C2B68DEC9.png" /></td></tr></table>
+<p>Vamos criar o projeto web do cliente ASP.NET com a versão Visual Web Express 2008 <strong>SP1</strong>. O parágrafo seguinte mostra como criar o mesmo projeto caso não se disponha da versão <strong>SP1</strong> do Visual Web Express 2008.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004BF0000019C2B68DEC9.png" width="608" height="206" style="display:inline-block; margin:4px;width:16.074cm;height:5.45cm;" class="odt-zoomable" data-zoom-src="images/10000000000004BF0000019C2B68DEC9.png" /></td></tr></table>
 
-<p>Criamos uma aplicação <em>web</em> [1, 2, 3] denominada [ClientList1] [4, 5, 6]. O projeto criado desta forma é visível em [7].</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000049F0000014D31DE65AB.png" width="592" height="167" style="display:inline-block; margin:4px;width:15.651cm;height:4.406cm;" class="odt-zoomable" data-zoom-src="images/100000000000049F0000014D31DE65AB.png" /></td></tr></table>
+<p>Cria-se uma aplicação <em>web</em> [1, 2, 3] denominada [ListeDesClients1] [4,5,6]. O projeto assim criado pode ser visualizado em [7].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000049F0000014D31DE65AB.png" width="592" height="167" style="display:inline-block; margin:4px;width:15.651cm;height:4.406cm;" class="odt-zoomable" data-zoom-src="images/100000000000049F0000014D31DE65AB.png" /></td></tr></table>
 
 <ul>
-  <li>Em [5], clique com o botão direito do rato no nome do projeto para adicionar uma referência a um serviço web.
+  <li>No [5], ao clicar com o botão direito do rato no nome do projeto, adiciona-se uma referência a um serviço web.
   </li>
-  <li>Em [6], especifique o URI do ficheiro WSDL do serviço web (ver secção<a href="#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a>).
+  <li>No [6], indica-se a URI do ficheiro WSDL do serviço web (ver parágrafo<a href="o-servico-web-j2ee-para-marcacao-de-consultas.html#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a>).
   </li>
-  <li>Em [7], peça ao assistente para descobrir os serviços web expostos neste URI
+  <li>No [7], solicita-se ao assistente que identifique os serviços web expostos nessa URI
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004E80000018A19A3AF74.png" width="628" height="197" style="display:inline-block; margin:4px;width:16.616cm;height:5.212cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E80000018A19A3AF74.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004E80000018A19A3AF74.png" width="628" height="197" style="display:inline-block; margin:4px;width:16.616cm;height:5.212cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E80000018A19A3AF74.png" /></td></tr></table>
 
 <ul>
-  <li>Em [8], o serviço web encontrado é apresentado e, em [9], são mostrados os métodos que este expõe.
+  <li>em [8], é apresentado o serviço web encontrado e, em [9], os métodos que este expõe.
   </li>
-  <li>Em [10], especifique o namespace no qual as classes proxy C devem ser geradas
+  <li>em [10], especifica-se em que espaço de nomes as classes do proxy C devem ser geradas
   </li>
-  <li>Em [11], a referência do serviço web gerado
+  <li>em [11], a referência do serviço web gerada
   </li>
 </ul>
 
 <p>Ao clicar duas vezes na referência [Ws.Rdvmedecins] [12], são apresentadas as classes e interfaces geradas para o proxy C:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000021500000317916F8A24.png" width="267" height="396" style="display:inline-block; margin:4px;width:7.052cm;height:10.465cm;" class="odt-zoomable" data-zoom-src="images/100000000000021500000317916F8A24.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000021500000317916F8A24.png" width="267" height="396" style="display:inline-block; margin:4px;width:7.052cm;height:10.465cm;" class="odt-zoomable" data-zoom-src="images/100000000000021500000317916F8A24.png" /></td></tr></table>
 
 <ul>
-  <li>Em [1], o explorador de objetos aberto ao clicar duas vezes.
+  <li>em [1], o explorador de objetos aberto ao clicar duas vezes.
   </li>
-  <li>Em [2], selecione o namespace [ListeDesClients1.Ws.RdvMedecins], que é o namespace do proxy C gerado. O primeiro termo [ListeDesClients1] é o namespace padrão da aplicação ASP.NET criada (nomeámos-a <i>ListeDesClients1</i>). O segundo termo [Ws.RdvMedecins] é o namespace que atribuímos ao proxy C no assistente. Em última análise, os objetos do proxy C pertencem ao namespace [ListeDesClients1.Ws.RdvMedecins].
+  <li>em [2], seleciona-se o espaço de nomes [ListeDesClients1.Ws.RdvMedecins], que é o espaço de nomes do proxy C gerado. O primeiro termo, [ListeDesClients1], é o espaço de nomes predefinido da aplicação ASP.NET criada (a que chamámos <i>ListeDesClients1</i>). O segundo termo, [Ws.Rdvmedecins], é o espaço de nomes que atribuímos ao proxy C no assistente. Por fim, os objetos do proxy C pertencem ao espaço de nomes [ListeDesClients1.Ws.RdvMedecins].
   </li>
   <li>Em [3], os objetos do proxy C gerado
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004C00000018D5C133C3A.png" width="608" height="199" style="display:inline-block; margin:4px;width:16.087cm;height:5.253cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C00000018D5C133C3A.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004C00000018D5C133C3A.png" width="608" height="199" style="display:inline-block; margin:4px;width:16.087cm;height:5.253cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C00000018D5C133C3A.png" /></td></tr></table>
 
 <ul>
-  <li>Em [4], [WsDaoJpaService] é a classe que implementa localmente os métodos do serviço web remoto.
+  <li>em [4], [WsDaoJpaService] é a classe que implementa localmente os métodos do serviço web remoto.
   </li>
-  <li>Em [5], os métodos da classe [WsDaoJpaService].  Aqui encontramos os métodos do serviço web remoto, tais como o método <i>getAllClients </i>em [6].
+  <li>em [5], os métodos da classe [WsDaoJpaService].  Aqui encontram-se os métodos do serviço web remoto, como, por exemplo, o método <i>getAllClients </i>em [6].
   </li>
 </ul>
 
-<p>Vamos examinar o código das entidades geradas:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000014600000137751A6735.png" width="163" height="156" style="display:inline-block; margin:4px;width:4.313cm;height:4.115cm;" class="odt-zoomable" data-zoom-src="images/100000000000014600000137751A6735.png" /></td></tr></table>
+<p>Analisemos o código das entidades geradas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014600000137751A6735.png" width="163" height="156" style="display:inline-block; margin:4px;width:4.313cm;height:4.115cm;" class="odt-zoomable" data-zoom-src="images/100000000000014600000137751A6735.png" /></td></tr></table>
 
 <p>No [1] acima, solicitamos a visualização do código da classe [client]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">client</span> : <span style="color:#2b91af">personne</span> {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">personne</span> {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  ...</span></span>
@@ -761,50 +763,50 @@
 <span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
 </code></pre></div>
 
-<p>Acima, incluímos apenas o código necessário para o nosso estudo.</p>
+<p>Acima, mantivemos apenas o código necessário para a nossa análise.</p>
 <ul>
-  <li>Linha 1: A classe [client] deriva da classe [person], tal como no serviço web.
+  <li>linha 1: a classe [client] deriva da classe [personne], tal como no serviço web.
   </li>
-  <li>Linha 5: a classe [person]
+  <li>linha 5: a classe [personne]
   </li>
-  <li>linha 7: uma propriedade pública da classe [person]
+  <li>linha 7: uma propriedade pública da classe [personne]
   </li>
 </ul>
 
-<p>Este código é semelhante ao já discutido para o cliente C# na Secção<a href="#client-csharp-classe-client"><u><span style="color: #0563c1"> 5.1</span></u></a>.</p>
+<p>Encontramos aqui um código semelhante ao já comentado para o cliente C# no parágrafo<a href="#client-csharp-classe-client"><u><span style="color: #0563c1"> 5.1</span></u></a>.</p>
 <ul>
-  <li>O namespace do proxy C gerado é aquele definido no seu assistente de criação, precedido pelo namespace do próprio projeto web: <b>ListeDesClients1</b>.<b>Ws.RdvMedecins</b>
+  <li>O espaço de nomes do proxy C gerado é aquele definido no seu assistente de criação, prefixado pelo espaço de nomes do próprio projeto web: <b>ListeDesClients1.Ws.RdvMedecins</b>
   </li>
   <li>A classe proxy que implementa localmente os métodos do serviço web remoto chama-se <b>WsDaoJpaService</b>.
   </li>
-  <li>Os nomes das classes e propriedades começam com uma letra minúscula
+  <li>Os nomes das classes e das propriedades começam por uma letra minúscula
   </li>
 </ul>
 
 <p>Podemos escrever uma página [Default.aspx] que exiba a lista de clientes. A página é a seguinte:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001B60000021846837B0A.png" width="219" height="268" style="display:inline-block; margin:4px;width:5.794cm;height:7.091cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B60000021846837B0A.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B60000021846837B0A.png" width="219" height="268" style="display:inline-block; margin:4px;width:5.794cm;height:7.091cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B60000021846837B0A.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>N.º</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Tipo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Nome</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Função</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>N.º</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Tipo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Nome</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Função</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">MultiView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Visualizações</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Contentor de visualizações</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">MultiView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Visualizações</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contenedor de vistas</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>2
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Ver</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CustomerView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">a vista que contém a lista de clientes</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Vista</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">VueClients</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">a vista que contém a lista de clientes</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>3
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Repetidor</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">RepetidorClientes</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">exibe a lista de clientes como uma lista com marcadores</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Repetidor</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">RepeaterClients</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">apresenta a lista de clientes sob a forma de uma lista com marcadores</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>4
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">View</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ErrorView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">a vista que apresenta quaisquer erros</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">View</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">VueErreurs</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">a vista que apresenta um eventual erro</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>5
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Rótulo</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ErrorLabel</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">o texto do erro</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Rótulo</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LabelErreur</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">o texto do erro</div></td></tr></table>
 
-<p>O código desta página é o seguinte:</p>
+<p>O código de apresentação desta página é o seguinte:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;%<span style="color:#0000ff">@</span> <span style="color:#a31515">Page</span> <span style="color:#ff0000">Language</span><span style="color:#0000ff">=&quot;C#&quot;</span> <span style="color:#ff0000">AutoEventWireup</span><span style="color:#0000ff">=&quot;true&quot;</span> <span style="color:#ff0000">CodeBehind</span><span style="color:#0000ff">=&quot;Default.aspx.cs&quot;</span> <span style="color:#ff0000">Inherits</span><span style="color:#0000ff">=&quot;ListeDesClients1._Default&quot;</span> %&gt;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;%<span style="color:#0000ff">@</span> <span style="color:#a31515">Import</span> <span style="color:#ff0000">Namespace</span><span style="color:#0000ff">=&quot;ListeDesClients1.Ws.RdvMedecins&quot;</span> %&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;!</span><span style="color:#a31515">DOCTYPE</span> <span style="color:#ff0000">html</span> <span style="color:#ff0000">PUBLIC</span> <span style="color:#0000ff">&quot;-//W3C//DTD XHTML 1.1//EN&quot;</span> <span style="color:#0000ff">&quot;http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd&quot;&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span><span style="color:#a31515">html</span> <span style="color:#ff0000">xmlns</span><span style="color:#0000ff">=&quot;http://www.w3.org/1999/xhtml&quot;&gt;</span></span></span>
@@ -822,8 +824,8 @@
 <span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Repeater</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;RepeaterClients&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;</span><span style="color:#a31515">ItemTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">li</span><span style="color:#0000ff">&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                &lt;%<span style="color:#0000ff">#</span>(Container.DataItem <span style="color:#0000ff">as</span> <span style="color:#2b91af">client</span>).nom%&gt;,</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                &lt;%<span style="color:#0000ff">#</span>(Container.DataItem <span style="color:#0000ff">as</span> <span style="color:#2b91af">client</span>).prenom%&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                &lt;%#(Container.DataItem como cliente).nome%&gt;,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                &lt;%#(Container.DataItem como cliente).nome próprio%&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">li</span><span style="color:#0000ff">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">ItemTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Repeater</span><span style="color:#0000ff">&gt;</span></span></span>
@@ -840,12 +842,12 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">html</span><span style="color:#0000ff">&gt;</span></span></span>
 </code></pre></div>
 
-<p>Note, na linha 3, a necessidade de importar o namespace [ListeDesClients1.Ws.RdvMedecins] a partir do proxy C do serviço web, para que a classe [client] nas linhas 20 e 21 fique acessível.</p>
+<p>Note-se, na linha 3, a necessidade de importar o espaço de nomes [ListeDesClients1.Ws.RdvMedecins] do proxy C do serviço web, para que a classe [client] das linhas 20 e 21 fique acessível.</p>
 <p>O código de controlo [Default.aspx.cs] associado à página de apresentação [Default.aspx] é o seguinte:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> ListeDesClients1.Ws.RdvMedecins;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> ListeDesClients1</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">_Default</span> : System.Web.UI.<span style="color:#2b91af">Page</span></span></span>
@@ -854,19 +856,19 @@
 <span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">try</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        // local proxy instantiation of remote [dao] layer</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // instância proxy local da camada [dao] remota</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#2b91af">WsDaoJpaService</span> dao = <span style="color:#0000ff">new</span> <span style="color:#2b91af">WsDaoJpaService</span>();</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        // customer view</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // vista do cliente</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        Vues.ActiveViewIndex = 0;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        // client view initialization</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // inicialização da vista do cliente</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        RepeaterClients.DataSource = dao.getAllClients();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        RepeaterClients.DataBind();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">catch</span> (<span style="color:#2b91af">Exception</span> ex)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        // error view</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // vista de erros</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        Vues.ActiveViewIndex = 1;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        //initialization error view</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        //inicialização da vista de erros</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        LabelErreur.Text = ex.ToString();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
@@ -875,74 +877,74 @@
 </code></pre></div>
 
 <ul>
-  <li>Linha 8: O método <i>Page_Load </i>é executado quando a página é carregada inicialmente. Este carregamento ocorre sempre que um cliente solicita a página.
+  <li>linha 8: o método <i>Page_Load </i>é executado no carregamento inicial da página. Este carregamento ocorre sempre que um cliente solicita a página.
   </li>
-  <li>linha 13: o proxy C local é instanciado. Este proxy C implementa a interface do serviço web remoto. A aplicação irá comunicar com este proxy C.
+  <li>linha 13: instanciamos o proxy local C. Este proxy C implementa a interface do serviço web remoto. A aplicação irá comunicar com este proxy C.
   </li>
-  <li>linha 15: se não ocorrer nenhuma exceção durante a instanciação do proxy C local, a vista denominada «VueClients» deve ser exibida, ou seja, a vista n.º 0 no MultiView «Vues» da página.
+  <li>linha 15: se não ocorrer nenhuma exceção durante a instanciação do proxy local C, deve ser apresentada a vista denominada «VueClients», c.a.d. a vista n.º 0 na secção «Vistas» da página MultiView.
   </li>
-  <li>Linha 17: A fonte de dados <i>do repetidor </i>é a lista de clientes fornecida pelo método <i>getAllClients </i>do proxy C.
+  <li>linha 17: a fonte de dados do <i>répéteur </i>é a lista de clientes fornecida pelo método <i>getAllClients </i>do proxy C.
   </li>
-  <li>linha 23: se ocorrer uma exceção ao instanciar o proxy C local, a vista denominada «VueErreurs» deve ser apresentada, ou seja, a vista n.º 1 no MultiView «Vues» da página.
+  <li>linha 23: em caso de exceção durante a instanciação do proxy local C, deve ser apresentada a vista denominada «VueErreurs», c.a.d. a vista n.º 1 na secção «Vistas» da página MultiView.
   </li>
-  <li>Linha 25: A exceção é exibida no <i>rótulo</i> «LabelErreur».
+  <li>linha 25: a exceção é apresentada no <i>label </i>«LabelErreur».
   </li>
 </ul>
 
 <p>A execução do projeto web produz o seguinte resultado:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002530000013205F5D91C.png" width="298" height="153" style="display:inline-block; margin:4px;width:7.872cm;height:4.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000002530000013205F5D91C.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002530000013205F5D91C.png" width="298" height="153" style="display:inline-block; margin:4px;width:7.872cm;height:4.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000002530000013205F5D91C.png" /></td></tr></table>
 
 <h2 id="53-um-segundo-cliente-aspnet-2008">5.3. <span style="color: #4f81bd">Um segundo cliente ASP.NET 2008</span></h2>
-<p>Vamos agora escrever um segundo cliente ASP.NET / C#, desta vez utilizando a versão do Visual Web Developer Express 2008 anterior <strong>ao SP1</strong>.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000578000001198C29BB2E.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/1000000000000578000001198C29BB2E.png" /></td></tr></table>
+<p>Vamos agora escrever um segundo cliente ASP.NET / C#, desta vez utilizando a versão Visual Web Developer Express 2008, que antecedeu a versão <strong>SP1</strong>.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000578000001198C29BB2E.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.997cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/1000000000000578000001198C29BB2E.png" /></td></tr></table>
 
 <p>Vamos criar o projeto web do cliente .NET:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005070000019789034AB9.png" width="644" height="204" style="display:inline-block; margin:4px;width:17.027cm;height:5.385cm;" class="odt-zoomable" data-zoom-src="images/10000000000005070000019789034AB9.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005070000019789034AB9.png" width="644" height="204" style="display:inline-block; margin:4px;width:17.027cm;height:5.385cm;" class="odt-zoomable" data-zoom-src="images/10000000000005070000019789034AB9.png" /></td></tr></table>
 
-<p>Criamos um <em>site</em> [1, 2] chamado [ClientList] [3].</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000046D00000151B465515F.png" width="567" height="169" style="display:inline-block; margin:4px;width:14.99cm;height:4.459cm;" class="odt-zoomable" data-zoom-src="images/100000000000046D00000151B465515F.png" /></td></tr></table>
+<p>Criamos um site <em>web</em> [1, 2] denominado [ListeDesClients] [3].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000046D00000151B465515F.png" width="567" height="169" style="display:inline-block; margin:4px;width:14.99cm;height:4.459cm;" class="odt-zoomable" data-zoom-src="images/100000000000046D00000151B465515F.png" /></td></tr></table>
 
 <ul>
-  <li>Em [4], o projeto web
+  <li>no [4], o projeto web
   </li>
-  <li>em [5], clicando com o botão direito do rato no nome do projeto, adicionamos uma referência de serviço tal como fizemos anteriormente.
+  <li>em [5], clicando com o botão direito do rato no nome do projeto, adiciona-se uma referência de serviço tal como foi feito anteriormente.
   </li>
-  <li>Em [6], o projeto após a adição da referência ao serviço web remoto
+  <li>em [6], o projeto após a adição da referência ao serviço web remoto
   </li>
 </ul>
 
-<p>Ao contrário do projeto Web SP1 discutido anteriormente, não temos acesso aos objetos do cliente do serviço Web através do Object Explorer.</p>
-<p>Importante notar:</p>
+<p>Ao contrário do projeto web SP1 analisado anteriormente, não se tem acesso aos objetos do cliente do serviço web através do explorador de objetos.</p>
+<p>O que é preciso saber:</p>
 <ul>
-  <li>O namespace do proxy C gerado é aquele definido no seu assistente de criação: <b>Ws.RdvMedecins</b>
+  <li>o espaço de nomes do proxy C gerado é aquele definido no seu assistente de criação: <b>Ws.RdvMedecins</b>
   </li>
-  <li>A classe proxy que implementa localmente os métodos do serviço Web remoto chama-se <b>WsDaoJpaClient</b>.
+  <li>a classe proxy que implementa localmente os métodos do serviço web remoto chama-se <b>WsDaoJpaClient</b>.
   </li>
-  <li>Os nomes das classes e propriedades começam com uma letra minúscula
+  <li>os nomes das classes e das propriedades começam por uma letra minúscula
   </li>
 </ul>
 
-<p>Podemos escrever uma página [Default.aspx] que exiba a lista de clientes. A página é a seguinte:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000019A00000205E0734611.png" width="205" height="259" style="display:inline-block; margin:4px;width:5.424cm;height:6.84cm;" class="odt-zoomable" data-zoom-src="images/100000000000019A00000205E0734611.png" /></td></tr></table>
+<p>Podemos escrever uma página [Default.aspx] que apresente a lista de clientes. A página é a seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000019A00000205E0734611.png" width="205" height="259" style="display:inline-block; margin:4px;width:5.424cm;height:6.84cm;" class="odt-zoomable" data-zoom-src="images/100000000000019A00000205E0734611.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>N.º</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Tipo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Nome</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Função</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>N.º</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Tipo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Nome</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Função</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">MultiView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Visualizações</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Contentor de visualizações</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">MultiView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Visualizações</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contenedor de vistas</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>2
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Vista</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CustomerView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">a vista que contém a lista de clientes</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Vista</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">VueClients</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">a vista que contém a lista de clientes</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>3
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Repetidor</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">RepetidorClientes</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">exibe a lista de clientes como uma lista com marcadores</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Repetidor</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">RepeaterClients</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">apresenta a lista de clientes sob a forma de uma lista com marcadores</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>4
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">View</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ErrorView</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">a vista que apresenta quaisquer erros</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">View</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">VueErreurs</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">a vista que apresenta um eventual erro</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>5
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Rótulo</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ErrorLabel</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">o texto do erro</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Rótulo</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LabelErreur</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">o texto do erro</div></td></tr></table>
 
-<p>O código desta página é o seguinte:</p>
+<p>O código de apresentação desta página é o seguinte:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;%<span style="color:#0000ff">@</span> <span style="color:#a31515">Page</span> <span style="color:#ff0000">Language</span><span style="color:#0000ff">=&quot;C#&quot;</span> <span style="color:#ff0000">AutoEventWireup</span><span style="color:#0000ff">=&quot;true&quot;</span>  <span style="color:#ff0000">CodeFile</span><span style="color:#0000ff">=&quot;Default.aspx.cs&quot;</span> <span style="color:#ff0000">Inherits</span><span style="color:#0000ff">=&quot;_Default&quot;</span> %&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;%<span style="color:#0000ff">@</span> <span style="color:#a31515">Import</span> <span style="color:#ff0000">Namespace</span><span style="color:#0000ff">=&quot;Ws.RdvMedecins&quot;</span> %&gt;</span></span>
@@ -962,7 +964,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">                        <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Repeater</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;RepeaterClients&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                            <span style="color:#0000ff">&lt;</span><span style="color:#a31515">ItemTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">li</span><span style="color:#0000ff">&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                                    &lt;%<span style="color:#0000ff">#</span>(Container.DataItem <span style="color:#0000ff">as</span> <span style="color:#2b91af">client</span>).nom%&gt;, &lt;%<span style="color:#0000ff">#</span>(Container.DataItem <span style="color:#0000ff">as</span> <span style="color:#2b91af">client</span>).prenom%&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                                    &lt;%#(Container.DataItem como cliente).nome%&gt;, &lt;%#(Container.DataItem como cliente).nome próprio%&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                                <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">li</span><span style="color:#0000ff">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                            <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">ItemTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                        <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Repeater</span><span style="color:#0000ff">&gt;</span></span></span>
@@ -979,39 +981,39 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">html</span><span style="color:#0000ff">&gt;</span></span></span>
 </code></pre></div>
 
-<p>Note, na linha 2, a necessidade de importar o namespace [Ws.RdvMedecins] a partir do proxy C do serviço web, para que a classe [client] na linha 19 fique acessível.</p>
+<p>Note-se, na linha 2, a necessidade de importar o espaço de nomes [Ws.RdvMedecins] do proxy C do serviço web para que a classe [client] da linha 19 fique acessível.</p>
 <p>O código de controlo [Default.aspx.cs] associado à página de apresentação [Default.aspx] é o seguinte:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> Ws.RdvMedecins;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">_Default</span> : System.Web.UI.<span style="color:#2b91af">Page</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">protected</span> <span style="color:#0000ff">void</span> Page_Load(<span style="color:#0000ff">object</span> sender, <span style="color:#2b91af">EventArgs</span> e)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">      // local proxy instantiation of remote [dao] layer</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      // instanciação do proxy local da camada [dao] remota</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#2b91af">WsDaoJpaClient</span> dao = <span style="color:#0000ff">new</span> <span style="color:#2b91af">WsDaoJpaClient</span>();</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">      // customer view</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      // vista do cliente</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      Vues.ActiveViewIndex = 0;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">      // client view initialization</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      // inicialização da vista do cliente</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      RepeaterClients.DataSource = dao.getAllClients();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      RepeaterClients.DataBind();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">catch</span> (<span style="color:#2b91af">Exception</span> ex)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">      // error view</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      // vista de erros</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      Vues.ActiveViewIndex = 1;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">      //initialization error view</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      //inicialização da vista de erros</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      LabelErreur.Text = ex.ToString();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>Este código é semelhante ao da versão anterior. Ao executar o projeto web, obtém-se o seguinte resultado:</p>
-<p><img src="images/10000000000001DB0000010B66D19665.png" width="333" height="187" style="width:8.8cm;height:4.948cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DB0000010B66D19665.png" /></p>
+<p>Este código é análogo ao da versão anterior. A execução do projeto web produz o seguinte resultado:</p>
+<p><img src="images/10000000000001DB0000010B66D19665.png" width="333" height="187" style="width:8.8cm;height:4.941cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DB0000010B66D19665.png" /></p>
 
 
 

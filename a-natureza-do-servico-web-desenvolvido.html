@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Introdução à programação para tablets Android com o Android Studio">
+        <meta name="description" content="Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish">
       
       
         <meta name="author" content="Serge Tahé">
@@ -18,7 +18,7 @@
         <link rel="prev" href="introducao.html">
       
       
-        <link rel="next" href="como-funciona-a-aplicacao.html">
+        <link rel="next" href="funcionamento-da-aplicacao.html">
       
       
         
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -367,14 +369,14 @@
   
   
     <li class="md-nav__item">
-      <a href="como-funciona-a-aplicacao.html" class="md-nav__link">
+      <a href="funcionamento-da-aplicacao.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Como funciona a aplicação
+    3. Funcionamento da aplicação
   
 
     
@@ -394,14 +396,14 @@
   
   
     <li class="md-nav__item">
-      <a href="o-servico-web-j2ee-para-agendamentos.html" class="md-nav__link">
+      <a href="o-servico-web-j2ee-para-marcacao-de-consultas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. O Serviço Web J2EE para Agendamentos
+    4. O serviço web J2EE para marcação de consultas
   
 
     
@@ -421,14 +423,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-net-do-servico-de-agendamento-j2ee.html" class="md-nav__link">
+      <a href="clientes-net-do-servico-j2ee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Clientes .NET do serviço de agendamento J2EE
+    5. Clientes .NET do serviço J2EE de compromissos
   
 
     
@@ -448,14 +450,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-flex-para-o-servico-de-marcacao-de-consultas-jee.html" class="md-nav__link">
+      <a href="clientes-flex-do-servico-jee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Clientes Flex para o Serviço de Marcação de Consultas JEE
+    6. Clientes Flex do serviço JEE de compromissos
   
 
     
@@ -513,23 +515,23 @@
 
 
 <h1 id="2-a-natureza-do-servico-web-desenvolvido">2. <span style="color: #365f91">A natureza do serviço web desenvolvido</span></h1>
-<p>Uma empresa de serviços de TI [ISTIA-IAIE] pretende oferecer um serviço de agendamento de consultas. O principal mercado-alvo são os médicos que exercem em regime individual. Estes médicos geralmente não dispõem de pessoal administrativo. Os clientes que pretendem marcar uma consulta ligam, portanto, diretamente para o médico. Isto perturba frequentemente o trabalho do médico ao longo do dia, reduzindo a sua disponibilidade para os pacientes. A empresa [ISTIA-IAIE] pretende oferecer-lhes um serviço de agendamento de consultas que funcione com base no seguinte princípio:</p>
+<p>Uma empresa de serviços informáticos, a [ISTIA-IAIE], pretende oferecer um serviço de marcação de consultas. O primeiro mercado-alvo é o dos médicos que exercem a profissão de forma independente. Estes, em geral, não dispõem de secretariado. Os clientes que pretendem marcar uma consulta ligam, então, diretamente para o médico. Este é, assim, frequentemente incomodado ao longo do dia, o que diminui a sua disponibilidade para com os doentes. A empresa [ISTIA-IAIE] pretende oferecer-lhes um serviço de marcação de consultas que funcione segundo o seguinte princípio:</p>
 <ul>
-<li>uma recepcionista gere a marcação de consultas para um grande número de médicos. Esta recepcionista pode ser apenas uma pessoa. O seu salário é partilhado entre todos os médicos que utilizam o serviço de marcação de consultas.</li>
-<li>O escritório administrativo e todos os médicos estão ligados à Internet</li>
-<li>As consultas são registadas numa base de dados centralizada, acessível através da Internet pelo escritório administrativo e pelos médicos</li>
-<li>As consultas são normalmente agendadas pelo escritório administrativo. Também podem ser agendadas pelos próprios médicos. Este é particularmente o caso quando, no final de uma consulta, o médico marca uma nova consulta para o paciente.</li>
+<li>um secretariado assegura a marcação de consultas para um grande número de médicos. Este secretariado pode ser reduzido a uma única pessoa. O salário desta pessoa é partilhado entre todos os médicos que utilizam o serviço.</li>
+<li>O secretariado e todos os médicos estão ligados à Internet</li>
+<li>as marcações são registadas numa base de dados centralizada, acessível pela Internet, tanto pela secretaria como pelos médicos</li>
+<li>A emissão de RV é normalmente efetuada pelo secretariado. Pode também ser efetuada pelos próprios médicos. É o caso, nomeadamente, quando, no final de uma consulta, o próprio médico atribui um novo RV ao seu doente.</li>
 </ul>
-<p>A arquitetura do serviço de agendamento de consultas é a seguinte:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000696000001ED08A3ADA8.png" width="680" height="199" style="display:inline-block; margin:4px;width:17.997cm;height:5.262cm;" class="odt-zoomable" data-zoom-src="images/1000000000000696000001ED08A3ADA8.png" /></td></tr></table>
+<p>A arquitetura do serviço de atribuição do RV é a seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000696000001ED08A3ADA8.png" width="680" height="199" style="display:inline-block; margin:4px;width:17.997cm;height:5.262cm;" class="odt-zoomable" data-zoom-src="images/1000000000000696000001ED08A3ADA8.png" /></td></tr></table>
 
-<p>Os médicos tornam-se mais eficientes se deixarem de ter de gerir as consultas. Se houver um número suficiente deles, a sua contribuição para os custos operacionais do serviço administrativo será mínima.</p>
-<p>A empresa [ISTIA-IAIE] decidiu implementar o componente do lado do servidor como um serviço web. A aplicação terá a seguinte arquitetura:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000880000001F9E0EAE346.png" width="680" height="158" style="display:inline-block; margin:4px;width:17.997cm;height:4.177cm;" class="odt-zoomable" data-zoom-src="images/1000000000000880000001F9E0EAE346.png" /></td></tr></table>
+<p>Os médicos ganham em eficiência se deixarem de ter de gerir os RV. Se forem em número suficiente, a sua contribuição para as despesas de funcionamento do secretariado será reduzida.</p>
+<p>A empresa [ISTIA-IAIE] decide implementar a parte do servidor sob a forma de um serviço web. A aplicação terá a seguinte arquitetura:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000880000001F9E0EAE346.png" width="680" height="158" style="display:inline-block; margin:4px;width:17.997cm;height:4.177cm;" class="odt-zoomable" data-zoom-src="images/1000000000000880000001F9E0EAE346.png" /></td></tr></table>
 
 <ul>
-<li>[1]: As camadas [DAO, JPA] que permitem o acesso aos dados são implementadas utilizando um serviço web J2EE</li>
-<li>[2]: Apresentaremos vários tipos de clientes: Java, C#, Asp.Net</li>
+<li>[1]: as camadas [dao, jpa] que permitem o acesso aos dados são implementadas através de um serviço web J2EE</li>
+<li>[2]: apresentaremos vários tipos de clientes: Java, C#, Asp.Net</li>
 </ul>
 
 

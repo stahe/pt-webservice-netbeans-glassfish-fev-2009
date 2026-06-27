@@ -6,16 +6,16 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Introdução à programação para tablets Android com o Android Studio">
+        <meta name="description" content="Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish">
       
       
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-webservice-netbeans-glassfish-fev-2009/clientes-flex-para-o-servico-de-marcacao-de-consultas-jee.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-webservice-netbeans-glassfish-fev-2009/clientes-flex-do-servico-jee-de-compromissos.html">
       
       
-        <link rel="prev" href="clientes-net-do-servico-de-agendamento-j2ee.html">
+        <link rel="prev" href="clientes-net-do-servico-j2ee-de-compromissos.html">
       
       
         <link rel="next" href="conclusao.html">
@@ -29,7 +29,7 @@
     
     
       
-        <title>6. Clientes Flex para o Serviço de Marcação de Consultas JEE - Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish</title>
+        <title>6. Clientes Flex do serviço JEE de compromissos - Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#6-clientes-flex-para-o-servico-de-marcacao-de-consultas-jee" class="md-skip">
+        <a href="#6-clientes-flex-do-servico-jee-de-compromissos" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              6. Clientes Flex para o Serviço de Marcação de Consultas JEE
+              6. Clientes Flex do serviço JEE de compromissos
             
           </span>
         </div>
@@ -357,14 +359,14 @@
   
   
     <li class="md-nav__item">
-      <a href="como-funciona-a-aplicacao.html" class="md-nav__link">
+      <a href="funcionamento-da-aplicacao.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Como funciona a aplicação
+    3. Funcionamento da aplicação
   
 
     
@@ -384,14 +386,14 @@
   
   
     <li class="md-nav__item">
-      <a href="o-servico-web-j2ee-para-agendamentos.html" class="md-nav__link">
+      <a href="o-servico-web-j2ee-para-marcacao-de-consultas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. O Serviço Web J2EE para Agendamentos
+    4. O serviço web J2EE para marcação de consultas
   
 
     
@@ -411,14 +413,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-net-do-servico-de-agendamento-j2ee.html" class="md-nav__link">
+      <a href="clientes-net-do-servico-j2ee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Clientes .NET do serviço de agendamento J2EE
+    5. Clientes .NET do serviço J2EE de compromissos
   
 
     
@@ -454,7 +456,7 @@
   <span class="md-ellipsis">
     
   
-    6. Clientes Flex para o Serviço de Marcação de Consultas JEE
+    6. Clientes Flex do serviço JEE de compromissos
   
 
     
@@ -465,14 +467,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="clientes-flex-para-o-servico-de-marcacao-de-consultas-jee.html" class="md-nav__link md-nav__link--active">
+      <a href="clientes-flex-do-servico-jee-de-compromissos.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Clientes Flex para o Serviço de Marcação de Consultas JEE
+    6. Clientes Flex do serviço JEE de compromissos
   
 
     
@@ -571,110 +573,110 @@
 
 
 
-<h1 id="6-clientes-flex-para-o-servico-de-marcacao-de-consultas-jee">6. <span style="color: #365f91">Clientes Flex para o Serviço de Marcação de Consultas JEE</span></h1>
-<p>Apresentamos agora dois clientes <strong>Flex</strong> para o serviço web JEE de marcação de consultas. O IDE utilizado é o Flex Builder 3. Uma versão de demonstração deste produto pode ser descarregada a partir do URL [https://www.adobe.com/cfusion/tdrc/index.cfm?loc=fr_fr&amp;product=flex]. O Flex Builder 3 é um IDE Eclipse. Além disso, para executar o cliente Flex, utilizamos um servidor web Apache da ferramenta <strong>Wamp</strong> [http://www.wampserver.com/]. Qualquer servidor <strong>Apache</strong> é compatível. O navegador que exibe o cliente Flex deve ter <strong>o Flash Player</strong> versão 9 ou superior instalado.</p>
-<p>As aplicações Flex são únicas, na medida em que são executadas no plugin Flash Player do navegador. Nesse aspeto, são semelhantes às aplicações Ajax, que incorporam scripts JavaScript nas páginas enviadas para o navegador, os quais são depois executados no próprio navegador. Uma aplicação Flex não é uma aplicação web no sentido habitual: é uma aplicação cliente para serviços fornecidos por servidores web. Nesse sentido, é análoga a uma aplicação de ambiente de trabalho que atua como cliente para esses mesmos serviços. Difere, no entanto, num aspeto: é inicialmente descarregada de um servidor web para um navegador equipado com o plugin Flash Player capaz de a executar. </p>
-<p>Tal como uma aplicação de ambiente de trabalho, uma aplicação Flex consiste principalmente em dois elementos:</p>
+<h1 id="6-clientes-flex-do-servico-jee-de-compromissos">6. <span style="color: #365f91">Clientes Flex do serviço JEE de compromissos</span></h1>
+<p>Apresentamos agora dois clientes <strong>Flex</strong> do serviço web JEE de compromissos. O IDE utilizado é o Flex Builder 3. Uma versão de demonstração deste produto pode ser descarregada na URL [https://www.adobe.com/cfusion/tdrc/index.cfm?loc=fr_fr&amp;product=flex]. O Flex Builder 3 é um IDE Eclipse. Além disso, para executar o cliente Flex, utilizamos um servidor web Apache da ferramenta <strong>Wamp</strong> [http://www.wampserver.com/]. Qualquer servidor <strong>Apache</strong> serve. O navegador que apresenta o cliente Flex deve dispor do plugin <strong>Flash Player,</strong> na versão 9, no mínimo.</p>
+<p>As aplicações Flex têm a particularidade de serem executadas no plugin Flash Player do navegador. Nesse aspeto, assemelham-se às aplicações Ajax, que incorporam nas páginas enviadas ao navegador scripts JavaScript que são posteriormente executados no próprio navegador. Uma aplicação Flex não é uma aplicação web no sentido em que normalmente se entende: é uma aplicação cliente de serviços fornecidos por servidores web. Nesse aspeto, é análoga a uma aplicação de secretária que fosse cliente desses mesmos serviços. Difere, no entanto, num ponto: é inicialmente descarregada de um servidor web para um navegador que disponha do plugin Flash Player capaz de a executar. </p>
+<p>Tal como uma aplicação de secretária, uma aplicação Flex é composta principalmente por dois elementos:</p>
 <ul>
-  <li>uma camada <b>de apresentação</b>: as vistas exibidas no navegador. Estas vistas oferecem a mesma riqueza que as janelas de aplicações de ambiente de trabalho. Uma vista é descrita utilizando uma linguagem de marcação chamada <b>MXML</b>.
+  <li>uma parte <b>de apresentação</b>: as vistas exibidas no navegador. Estas vistas têm a riqueza das janelas das aplicações de secretária. Uma vista é descrita através de uma linguagem de marcadores chamada <b>MXML</b>.
   </li>
-  <li>um componente <b>de código </b>que lida principalmente com eventos desencadeados por ações do utilizador na vista. Este código também pode ser escrito em <b>MXML </b>ou numa linguagem orientada para objetos chamada <b>ActionScript</b>. É necessário distinguir dois tipos de eventos:
+  <li>uma parte <b>de código </b>que gere principalmente os eventos provocados pelas ações do utilizador na vista. Este código pode ser escrito também em <b>MXML </b>ou numa linguagem orientada para objetos chamada <b>ActionScript</b>. É necessário distinguir dois tipos de eventos:
   </li>
-  <li>eventos que requerem comunicação com o servidor web: preencher uma lista com dados fornecidos por uma aplicação web, enviar dados de formulário para o servidor, etc. O Flex fornece vários métodos para comunicar com o servidor de uma forma transparente para o programador. Estes métodos são <b>assíncronos </b>por predefinição: o utilizador pode continuar a interagir com a vista enquanto o pedido ao servidor está em curso.
+  <li>o evento que requer uma interação com o servidor web: preenchimento de uma lista com dados fornecidos por uma aplicação web, envio dos dados de um formulário para o servidor, etc. O Flex disponibiliza vários métodos para comunicar com o servidor de forma transparente para o programador. Por predefinição, estes métodos são <b>assíncronos</b>: o utilizador pode continuar a interagir com a vista durante a solicitação ao servidor.
   </li>
-  <li>eventos que modificam a vista apresentada sem trocar dados com o servidor, como arrastar um item de uma árvore e soltá-lo numa lista. Este tipo de evento é tratado inteiramente a nível local, dentro do navegador.
+  <li>o evento que altera a vista apresentada sem troca de dados com o servidor, por exemplo, arrastar um elemento de uma árvore para o colocar numa lista. Este tipo de evento é tratado inteiramente a nível local, no navegador.
   </li>
 </ul>
 
 <p>Uma aplicação Flex é frequentemente executada da seguinte forma:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000349000000FDC1BA74C5.png" width="421" height="127" style="display:inline-block; margin:4px;width:11.127cm;height:3.348cm;" class="odt-zoomable" data-zoom-src="images/1000000000000349000000FDC1BA74C5.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000349000000FDC1BA74C5.png" width="421" height="127" style="display:inline-block; margin:4px;width:11.127cm;height:3.348cm;" class="odt-zoomable" data-zoom-src="images/1000000000000349000000FDC1BA74C5.png" /></td></tr></table>
 
 <ul>
   <li>em [1], é solicitada uma página HTML
   </li>
-  <li>Em [2], esta é enviada. Inclui um ficheiro binário <b>SWF </b>(ShockWave Flash) que contém toda a aplicação Flex: todas as vistas e o seu código de tratamento de eventos. Este ficheiro será executado pelo plugin Flash Player do navegador.
+  <li>em [2], esta é enviada. Ela inclui um ficheiro binário <b>SWF </b>(<b>ShockWave </b>Flash) que contém a aplicação Flex na íntegra: todas as vistas e o código de gestão dos respetivos eventos. Este ficheiro será executado pelo plugin FlashPlayer do navegador.
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000370000000F2DC4EA6C0.png" width="440" height="121" style="display:inline-block; margin:4px;width:11.642cm;height:3.201cm;" class="odt-zoomable" data-zoom-src="images/1000000000000370000000F2DC4EA6C0.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000370000000F2DC4EA6C0.png" width="440" height="121" style="display:inline-block; margin:4px;width:11.642cm;height:3.201cm;" class="odt-zoomable" data-zoom-src="images/1000000000000370000000F2DC4EA6C0.png" /></td></tr></table>
 
 <ul>
-  <li>O cliente Flex é executado localmente no navegador, exceto quando necessita de dados externos. Nesse caso, solicita-os ao servidor [3]. Recebe-os em [4] em vários formatos: XML ou binário. A aplicação consultada no servidor web pode ser escrita em qualquer linguagem. Apenas o formato da resposta é relevante.
+  <li>A execução do cliente Flex ocorre localmente no navegador, exceto quando necessita de dados externos. Nesse caso, solicita-os ao servidor [3]. Recebe-os no [4] em diversos formatos: XML ou binário. A aplicação consultada no servidor web pode ser escrita em qualquer linguagem de programação. O que importa é apenas o formato da resposta.
   </li>
 </ul>
 
-<p>Descrevemos a arquitetura de execução de uma aplicação Flex para que o leitor possa compreender claramente a diferença entre esta e a de uma aplicação web tradicional, sem Ajax, como a aplicação Asp.Net descrita anteriormente. Nesta última, o navegador é passivo: limita-se a apresentar páginas HTML criadas no servidor web, que as envia para o navegador.</p>
-<p>Nas secções seguintes, apresentamos dois exemplos de clientes Flex com o único objetivo de demonstrar a diversidade de clientes para um serviço web. Uma vez que o próprio autor é um principiante em Flex, alguns pontos podem não ser explicados com o detalhe que mereceriam.</p>
+<p>Descrevemos a arquitetura de execução de uma aplicação Flex para que o leitor compreenda bem a diferença entre esta e a de uma aplicação Web clássica, sem Ajax, como a aplicação Asp.Net descrita anteriormente. Nesta última, o navegador é passivo: limita-se a apresentar páginas HTML criadas no servidor Web que lhas envia.</p>
+<p>A seguir, apresentamos dois exemplos de clientes Flex com o único objetivo de mostrar a diversidade de clientes de um serviço Web. Sendo o próprio autor um principiante em Flex, alguns pontos poderão não ser abordados com o detalhe que mereceriam.</p>
 <h2 id="61-um-primeiro-cliente-flex">6.1. <span style="color: #4f81bd">Um primeiro cliente Flex</span></h2>
-<p>Vamos agora criar um primeiro cliente Flex para apresentar a lista de clientes. A arquitetura cliente/servidor que iremos implementar é a seguinte:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005800000012353A40504.png" width="680" height="141" style="display:inline-block; margin:4px;width:17.997cm;height:3.72cm;" class="odt-zoomable" data-zoom-src="images/10000000000005800000012353A40504.png" /></td></tr></table>
+<p>Vamos agora escrever um primeiro cliente Flex para apresentar a lista de clientes. A arquitetura cliente/servidor implementada será a seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005800000012353A40504.png" width="680" height="141" style="display:inline-block; margin:4px;width:17.997cm;height:3.72cm;" class="odt-zoomable" data-zoom-src="images/10000000000005800000012353A40504.png" /></td></tr></table>
 
 <p>Nesta arquitetura, existem dois servidores web:</p>
 <ul>
-  <li>o servidor Glassfish que executa o serviço web remoto
+  <li>o servidor Glassfish, que executa o serviço web remoto
   </li>
-  <li>o servidor Apache que executa o cliente Flex para o serviço web remoto
-  </li>
-</ul>
-
-<p>Estamos a desenvolver o cliente Flex utilizando o IDE Flex Builder 3:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004B400000126A37AAFC5.png" width="602" height="147" style="display:inline-block; margin:4px;width:15.928cm;height:3.889cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B400000126A37AAFC5.png" /></td></tr></table>
-
-<ul>
-  <li>No Flex Builder 3, crie um novo projeto em [1]
-  </li>
-  <li>damos-lhe um nome em [2] e especificamos em [3] em que pasta o queremos gerar
+  <li>o servidor Apache, que executa o cliente Flex do serviço web remoto
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004CF000001232F8635B0.png" width="616" height="146" style="display:inline-block; margin:4px;width:16.286cm;height:3.851cm;" class="odt-zoomable" data-zoom-src="images/10000000000004CF000001232F8635B0.png" /></td></tr></table>
+<p>Vamos criar o cliente Flex com o IDE Flex Builder 3:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004B400000126A37AAFC5.png" width="602" height="147" style="display:inline-block; margin:4px;width:15.928cm;height:3.889cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B400000126A37AAFC5.png" /></td></tr></table>
 
 <ul>
-  <li>em [4], nomeamos a aplicação principal (aquela que será executada)
+  <li>no Flex Builder 3, criamos um novo projeto em [1]
   </li>
-  <li>em [5], o projeto uma vez gerado
-  </li>
-  <li>em [6], o ficheiro MXML principal da aplicação
-  </li>
-  <li>Um ficheiro MXML contém uma vista e o código de tratamento de eventos para essa vista. O separador [Source] [7] dá acesso ao ficheiro MXML. Aí encontrará tags &lt;mx&gt; que descrevem a vista, bem como código ActionScript.
-  </li>
-  <li>A vista pode ser criada graficamente utilizando o separador [Design] [8]. As tags MXML que descrevem a vista são então geradas automaticamente no separador [Source]. O inverso também é verdadeiro: as tags MXML adicionadas diretamente no separador [Source] são refletidas graficamente no separador [Design].
+  <li>atribuímos-lhe um nome em [2] e especificamos em [3] em que pasta o gerar
   </li>
 </ul>
 
-<p>Tal como foi feito com os clientes C# e ASP.NET anteriores, iremos gerar o proxy C local [B] para o serviço web remoto S [A]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000056F00000129F3FF2416.png" width="680" height="145" style="display:inline-block; margin:4px;width:17.997cm;height:3.844cm;" class="odt-zoomable" data-zoom-src="images/100000000000056F00000129F3FF2416.png" /></td></tr></table>
-
-<p>Para que o proxy C seja gerado, o serviço web JEE deve estar ativo.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003CF000000C221312307.png" width="488" height="97" style="display:inline-block; margin:4px;width:12.899cm;height:2.566cm;" class="odt-zoomable" data-zoom-src="images/10000000000003CF000000C221312307.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004CF000001232F8635B0.png" width="616" height="146" style="display:inline-block; margin:4px;width:16.286cm;height:3.851cm;" class="odt-zoomable" data-zoom-src="images/10000000000004CF000001232F8635B0.png" /></td></tr></table>
 
 <ul>
-  <li>Em [1], selecione a opção<i> Dados / Importar Serviço Web</i>
+  <li>em [4], atribui-se um nome à aplicação principal (aquela que será executada)
   </li>
-  <li>Em [2], selecione a pasta para gerar as classes e interfaces proxy C.
+  <li>em [5], o projeto, uma vez gerado
+  </li>
+  <li>em [6], o ficheiro principal da aplicação MXML
+  </li>
+  <li>um ficheiro MXML contém uma vista e o código de gestão dos eventos dessa vista. O separador [Source] [7] dá acesso ao ficheiro MXML. Nele encontram-se as balizas &lt;mx&gt; que descrevem a vista, bem como o código ActionScript.
+  </li>
+  <li>A vista pode ser criada graficamente utilizando o separador [Design] [8]. As balizas MXML que descrevem a vista são então geradas automaticamente no separador [Source]. O inverso também é verdadeiro: as balizas MXML adicionadas diretamente no separador [Source] são refletidas graficamente no separador [Design].
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000511000002984672209D.png" width="649" height="332" style="display:inline-block; margin:4px;width:17.159cm;height:8.784cm;" class="odt-zoomable" data-zoom-src="images/1000000000000511000002984672209D.png" /></td></tr></table>
+<p>Tal como foi feito com os clientes C# e Asp.Net anteriores, vamos gerar o proxy local C [B] do serviço web remoto S [A]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000056F00000129F3FF2416.png" width="680" height="145" style="display:inline-block; margin:4px;width:17.997cm;height:3.842cm;" class="odt-zoomable" data-zoom-src="images/100000000000056F00000129F3FF2416.png" /></td></tr></table>
+
+<p>Para que o proxy C possa ser gerado, é necessário que o serviço web JEE esteja ativo.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003CF000000C221312307.png" width="488" height="97" style="display:inline-block; margin:4px;width:12.899cm;height:2.566cm;" class="odt-zoomable" data-zoom-src="images/10000000000003CF000000C221312307.png" /></td></tr></table>
 
 <ul>
-  <li>Em [3], introduza o URI do ficheiro WSDL para o serviço web remoto S (ver secção<a href="#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a>) e, em seguida, avance para o passo seguinte
+  <li>em [1], selecione a opção <i>Dados / Importar Serviço Web</i>
   </li>
-  <li>Em [4] e [5], o serviço web descrito pelo ficheiro WSDL especificado em [3]
+  <li>no [2], selecione a pasta de geração das classes e interfaces do proxy C.
   </li>
-  <li>Em [6]: a lista de métodos que serão gerados para o proxy C. Note que estes não são os métodos reais do serviço S. Eles não têm a assinatura correta. Aqui, cada método listado tem um único parâmetro, independentemente do número de parâmetros no método real do serviço web. Este único parâmetro é uma instância de classe que encapsula os parâmetros esperados pelo método remoto nos seus campos.
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000511000002984672209D.png" width="649" height="332" style="display:inline-block; margin:4px;width:17.159cm;height:8.784cm;" class="odt-zoomable" data-zoom-src="images/1000000000000511000002984672209D.png" /></td></tr></table>
+
+<ul>
+  <li>em [3], introduza o URI do ficheiro WSDL do serviço web remoto S (ver parágrafo<a href="o-servico-web-j2ee-para-marcacao-de-consultas.html#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a>) e, em seguida, avance para o passo seguinte
+  </li>
+  <li>em [4] e [5], o serviço web descrito pelo ficheiro WSDL indicado em [3]
+  </li>
+  <li>em [6]: a lista dos métodos que serão gerados para o proxy C. Note-se que estes não são os métodos reais do serviço S. Não têm a assinatura correta. Aqui, cada método apresentado tem um único parâmetro, independentemente do número de parâmetros do método real do serviço web. Este único parâmetro é uma instância de classe que encapsula nos seus campos os parâmetros esperados pelo método remoto.
   </li>
   <li>em [7]: o pacote no qual as classes e interfaces do proxy C serão geradas
   </li>
-  <li>em [8]: o nome da classe local que atuará como proxy para o serviço web remoto
+  <li>em [8]: o nome da classe local que funcionará como proxy para o serviço web remoto
   </li>
-  <li>em [9]: conclua o assistente.
+  <li>em [9]: concluir o assistente.
   </li>
-  <li>em [10]: a lista de classes e interfaces do proxy C gerado.
+  <li>em [10]: a lista das classes e interfaces do proxy C gerado.
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001B000000081A015FB8E.png" width="216" height="65" style="display:inline-block; margin:4px;width:5.715cm;height:1.707cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B000000081A015FB8E.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B000000081A015FB8E.png" width="216" height="65" style="display:inline-block; margin:4px;width:5.715cm;height:1.707cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B000000081A015FB8E.png" /></td></tr></table>
 
 <ul>
   <li>em [11]: a classe [WsDaoJpaService] que implementa os métodos do proxy C.
@@ -692,10 +694,10 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.AsyncToken;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> flash.utils.ByteArray;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.soap.types.*;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">               </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#9900cc">interface</span><span style="color:#000000"> IWsDaoJpaService</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">//Stub functions for the getAllClients operation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">//Funções stub para a operação getAllClients</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#3f5fbf">/**</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">         * Call the operation on the server passing in the arguments defined in the WSDL file</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">         * @param getAllClients</span></span>
@@ -722,18 +724,18 @@
 <ul>
   <li><span style="color: #000000">linha 11: a interface [IWsDaoJpaService] implementada pela classe [WsDaoJpaService]</span>
   </li>
-  <li><span style="color: #000000">linhas 19–31: os vários métodos gerados para o método </span><b><span style="color: #000000">getAllClients</span></b><span style="color: #000000">() do serviço web remoto. O único que corresponde de perto ao método efetivamente exposto pelo serviço web é o da linha 19. Tem o nome correto, mas não a assinatura correta: o método </span><b><span style="color: #000000">getAllClients</span></b><span style="color: #000000">() do serviço web remoto não tem parâmetros.</span>
+  <li><span style="color: #000000">linhas 19-31: os diferentes métodos gerados para o método </span><b><span style="color: #000000">getAllClients</span></b><span style="color: #000000">() do serviço web remoto. O único que se aproxima do método efetivamente exposto pelo serviço web é o da linha 19. Tem o nome correto, mas não tem a assinatura correta: o método </span><b><span style="color: #000000">getAllClients</span></b><span style="color: #000000">() do serviço web remoto não tem parâmetros.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">O único parâmetro do método </span><strong>getAllClients</strong> <span style="color: #000000">no proxy C gerado é do seguinte tipo </span><strong>GetAllClients</strong><span style="color: #000000">:</span></p>
+<p><span style="color: #000000">O único parâmetro do método </span><strong>getAllClients</strong> <span style="color: #000000">do proxy C gerado é do tipo </span><strong>GetAllClients,</strong> <span style="color: #000000">conforme se segue:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
 <span class="odt-code-line"><span class="odt-code-line-content">/**</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> * GetAllClients.as</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> * This file was auto-generated from WSDL by the Apache Axis2 generator modified by Adobe</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> * Any change made to this file will be overwritten when the code is re-generated.</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> */</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#9900cc">package</span><span style="color:#000000"> generated.webservices</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.utils.ObjectProxy;</span></span></span>
@@ -742,47 +744,47 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">     * Wrapper class for a operation required type</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#9900cc">class</span><span style="color:#000000"> GetAllClients</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#3f5fbf">/**</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">         * Constructor, initializes the type class</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">         */</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> GetAllClients() {}</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p><span style="color: #000000">Esta é uma classe vazia. Isso pode dever-se ao facto de o método de destino </span><em>getAllClients</em> <span style="color: #000000">não aceitar quaisquer parâmetros.</span></p>
-<p><span style="color: #000000">Agora, vamos examinar as classes geradas para as entidades </span><em>Doctor</em><span style="color: #000000">, </span><em>Client</em><span style="color: #000000">, </span><em>Appointment</em> <span style="color: #000000">e </span><em>Time Slot</em><span style="color: #000000">. Vejamos, por exemplo, a classe </span><em>Client</em><span style="color: #000000">:</span></p>
+<p><span style="color: #000000">Trata-se de uma classe vazia. Isto poderá corresponder ao facto de o método de destino </span><em>getAllClients</em> <span style="color: #000000">não aceitar parâmetros.</span></p>
+<p><span style="color: #000000">Vamos agora analisar as classes geradas para as entidades </span><em>Medecin</em><span style="color: #000000">, </span><em>Client</em><span style="color: #000000">, </span><em>Rv</em> <span style="color: #000000">e </span><em>Creneau</em><span style="color: #000000">. Analisemos, por exemplo, a classe </span><em>Client</em><span style="color: #000000">:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#9900cc">package</span><span style="color:#000000"> generated.webservices</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.utils.ObjectProxy;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> flash.utils.ByteArray;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.soap.types.*;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#9900cc">class</span><span style="color:#000000"> Client </span><span style="font-weight:bold;color:#0033ff">extends</span><span style="color:#000000"> generated.webservices.Personne</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> Client() {}</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p><span style="color: #000000">A classe </span><em>Client</em> <span style="color: #000000">também está vazia. Ela deriva (linha 7) da seguinte classe </span><em>Person</em><span style="color: #000000">:</span></p>
+<p><span style="color: #000000">A classe </span><em>Client</em> <span style="color: #000000">também está vazia. Ela deriva (linha 7) da seguinte classe </span><em>Personne</em><span style="color: #000000">:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#9900cc">package</span><span style="color:#000000"> generated.webservices</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.utils.ObjectProxy;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> flash.utils.ByteArray;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.soap.types.*;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#9900cc">class</span><span style="color:#000000"> Personne</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> Personne() {}</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> id:Number;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> nom:String;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> prenom:String;</span></span></span>
@@ -793,12 +795,12 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">Linhas 11–15: Estes são os atributos da classe </span><i><span style="color: #000000">Person </span></i><span style="color: #000000">definidos no serviço web JEE.</span>
+  <li><span style="color: #000000">linhas 11-15: encontram-se os atributos da classe </span><i><span style="color: #000000">Personne </span></i><span style="color: #000000">definida no serviço web JEE.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Agora temos os principais elementos do proxy C. Podemos agora utilizá-lo.</span></p>
-<p><span style="color: #000000">O ficheiro principal do cliente [rdvmedecins01.xml] é o seguinte:</span></p>
+<p><span style="color: #000000">Temos os principais elementos do proxy C. Podemos agora utilizá-lo.</span></p>
+<p><span style="color: #000000">O ficheiro principal [rdvmedecins01.xml] do cliente é o seguinte:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:Application</span><span style="color:#000000"> xmlns:mx=&quot;</span><span style="color:#990000">http://www.adobe.com/2006/mxml</span><span style="color:#000000">&quot; layout=&quot;</span><span style="color:#990000">vertical</span><span style="color:#000000">&quot; creationComplete=&quot;init();&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
@@ -806,20 +808,20 @@
 <span class="odt-code-line"><span class="odt-code-line-content">        &lt;![CDATA[</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> generated.webservices.Client;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// données</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// dados</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> ws:WsDaoJpaService;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> clients:ArrayCollection;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> init():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadClients():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">...</span>            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> displayClient(client:Client):String{</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
@@ -830,97 +832,97 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:List</span><span style="color:#000000"> dataProvider=&quot;</span><span style="color:#990000">{</span><span style="color:#000000">clients</span><span style="color:#990000">}</span><span style="color:#000000">&quot; labelFunction=&quot;</span><span style="color:#990000">displayClient</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;&lt;/mx:List&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:Button</span><span style="color:#000000"> label=&quot;</span><span style="color:#990000">Afficher les clients</span><span style="color:#000000">&quot; click=&quot;loadClients()&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">txtMsgErreur</span><span style="color:#000000">&quot; width=&quot;</span><span style="color:#990000">454</span><span style="color:#000000">&quot; height=&quot;</span><span style="color:#990000">75</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;/mx:Application&gt;</span></span>
 </code></pre></div>
 
-<p><span style="color: #000000">Neste código, devem ser distinguidos vários elementos:</span></p>
+<p><span style="color: #000000">Neste código, é necessário distinguir vários aspetos:</span></p>
 <ul>
   <li><span style="color: #000000">a definição da aplicação (linha 2)</span>
   </li>
-  <li><span style="color: #000000">a descrição da sua vista (linhas 27–30)</span>
+  <li><span style="color: #000000">a descrição da sua vista (linhas 27-30)</span>
   </li>
-  <li><span style="color: #000000">os manipuladores de eventos ActionScript dentro da tag &lt;mx:Script&gt; (linhas 3–26).</span>
+  <li><span style="color: #000000">os gestores de eventos na linguagem ActionScript dentro da baliza &lt;mx:Script&gt; (linhas 3-26).</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Comecemos por discutir a definição da própria aplicação e a descrição da sua visualização:</span></p>
+<p><span style="color: #000000">Comecemos por comentar a definição da própria aplicação e a descrição da sua vista:</span></p>
 <ul>
   <li><span style="color: #000000">linha 2: define </span>
     <ul>
-      <li><span style="color: #000000">o layout dos componentes dentro do contêiner da visualização. O atributo</span><i><span style="color: #000000"> layout=&quot;vertical&quot; </span></i><span style="color: #000000">indica que os componentes serão dispostos um abaixo do outro.</span>
+      <li><span style="color: #000000">o modo de disposição dos componentes no contentor da vista. O atributo </span><i><span style="color: #000000">layout=&quot;vertical&quot; </span></i><span style="color: #000000">indica que os componentes ficarão uns abaixo dos outros.</span>
       </li>
-      <li><span style="color: #000000">o método a ser executado quando a vista tiver sido instanciada, ou seja, quando todos os seus componentes tiverem sido instanciados.  O atributo </span><i><span style="color: #000000">creationComplete=&quot;init();&quot; </span></i><span style="color: #000000"> indica que o método </span><i><span style="color: #000000">init </span></i><span style="color: #000000">na linha 13 deve ser executado. </span><i><span style="color: #000000">creationComplete </span></i><span style="color: #000000">é um dos eventos que a classe </span><i><span style="color: #000000">Application </span></i><span style="color: #000000">pode emitir.</span>
+      <li><span style="color: #000000">o método a executar quando a vista for instanciada, c.a.d. o momento em que todos os seus componentes tiverem sido instanciados.  O atributo </span><i><span style="color: #000000">creationComplete=&quot;init();&quot; </span></i><span style="color: #000000"> indica que é o método </span><i><span style="color: #000000">init </span></i><span style="color: #000000">da linha 13 que deve ser executado. </span><i><span style="color: #000000">creationComplete </span></i><span style="color: #000000">é um dos eventos que a classe </span><i><span style="color: #000000">Application</span></i><span style="color: #000000"> pode emitir.</span>
       </li>
     </ul>
   </li>
-  <li><span style="color: #000000">As linhas 27–30 definem os componentes da vista</span>
+  <li><span style="color: #000000">As linhas 27 a 30 definem os componentes da vista</span>
   </li>
-  <li><span style="color: #000000">Linha 27: define um texto</span>
+  <li><span style="color: #000000">linha 27: define um texto</span>
   </li>
-  <li><span style="color: #000000">Linha 28: uma lista que irá conter a lista de clientes. A tag </span><i><span style="color: #000000">dataProvider=&quot;</span></i><i><span style="color: #990000">{</span></i><i><span style="color: #000000">clients</span></i><i><span style="color: #990000">}</span></i><i><span style="color: #000000">&quot; </span></i><span style="color: #000000">especifica a fonte de dados que irá preencher a lista. Aqui, a lista será preenchida com o objeto </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">definido na linha 11. Para poder escrever </span><i><span style="color: #000000">dataProvider=&quot;</span></i><i><span style="color: #990000">{</span></i><i><span style="color: #000000">clients</span></i><i><span style="color: #990000">}</span></i><i><span style="color: #000000">&quot;, </span></i><span style="color: #000000">o campo </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">deve ter o atributo [Bindable] (linha 10). Este atributo permite que uma variável ActionScript seja referenciada fora da tag &lt;mx:Script&gt;. O campo </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">é do tipo </span><i><span style="color: #000000">ArrayCollection</span></i><span style="color: #000000">, um tipo ActionScript que permite armazenar listas de objetos — neste caso, uma lista de objetos do tipo </span><i><span style="color: #000000">Client</span></i><span style="color: #000000">.</span>
+  <li><span style="color: #000000">linha 28: uma lista na qual será inserida a lista de clientes. A baliza </span><i><span style="color: #000000">dataProvider=&quot;</span></i><i><span style="color: #990000">{</span></i><i><span style="color: #000000">clients</span></i><i><span style="color: #990000">}</span></i><i><span style="color: #000000">&quot; </span></i><span style="color: #000000">indica a fonte dos dados que devem preencher a lista. Aqui, a lista será preenchida com o objeto </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">definido na linha 11. Para poder escrever </span><i><span style="color: #000000">dataProvider=&quot;</span></i><i><span style="color: #990000">{</span></i><i><span style="color: #000000">clients</span></i><i><span style="color: #990000">}</span></i><i><span style="color: #000000">&quot;, </span></i><span style="color: #000000">é necessário que o campo </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">tenha o atributo [Bindable] (linha 10). Este atributo permite que uma variável ActionScript seja referenciada fora da baliza &lt;mx:Script&gt;. O campo </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">é do tipo </span><i><span style="color: #000000">ArrayCollection</span></i><span style="color: #000000">, um tipo ActionScript que permite armazenar listas de objetos, neste caso uma lista de objetos do tipo </span><i><span style="color: #000000">Client</span></i><span style="color: #000000">.</span>
   </li>
-  <li><span style="color: #000000">Linha 29: um botão. O seu evento </span><i><span style="color: #000000">click </span></i><span style="color: #000000">é tratado. O atributo</span><i><span style="color: #000000"> click=&quot;loadClients()&quot; </span></i><span style="color: #000000">indica que o método </span><i><span style="color: #000000">loadClients </span></i><span style="color: #000000">na linha 17 deve ser executado quando o botão for clicado. Este botão irá desencadear o pedido ao serviço web para a lista de clientes.</span>
+  <li><span style="color: #000000">linha 29: um botão. O seu evento </span><i><span style="color: #000000">click </span></i><span style="color: #000000">é gerido. O atributo </span><i><span style="color: #000000">click=&quot;loadClients()&quot; </span></i><span style="color: #000000">indica que o método </span><i><span style="color: #000000">loadClients </span></i><span style="color: #000000">da linha 17 deve ser executado quando se clicar no botão. Será este botão que desencadeará o pedido ao serviço web para obter a lista de clientes.</span>
   </li>
-  <li><span style="color: #000000">Linha 30: uma caixa de texto destinada a exibir qualquer mensagem de erro que possa ser devolvida pelo servidor em resposta ao pedido anterior.</span>
+  <li><span style="color: #000000">linha 30: uma caixa de texto destinada a apresentar uma eventual mensagem de erro que possa ser devolvida pelo servidor em resposta à solicitação anterior.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">As linhas 27–30 geram a seguinte vista no separador [Design]:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000048B0000021365DDCBB0.png" width="582" height="266" style="display:inline-block; margin:4px;width:15.386cm;height:7.026cm;" class="odt-zoomable" data-zoom-src="images/100000000000048B0000021365DDCBB0.png" /></td></tr></table>
+<p><span style="color: #000000">As linhas 27-30 geram a seguinte visualização no separador [Design]:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000048B0000021365DDCBB0.png" width="582" height="266" style="display:inline-block; margin:4px;width:15.386cm;height:7.026cm;" class="odt-zoomable" data-zoom-src="images/100000000000048B0000021365DDCBB0.png" /></td></tr></table>
 
 <ul>
-  <li><span style="color: #000000">[1]: gerado pelo componente </span><i><span style="color: #000000">Label </span></i><span style="color: #000000">na linha 27</span>
+  <li><span style="color: #000000">[1]: foi gerado pelo componente </span><i><span style="color: #000000">Label </span></i><span style="color: #000000">da linha 27</span>
   </li>
-  <li><span style="color: #000000">[2]: gerado pelo componente </span><i><span style="color: #000000">List </span></i><span style="color: #000000">na linha 28</span>
+  <li><span style="color: #000000">[2]: foi gerado pelo componente </span><i><span style="color: #000000">List </span></i><span style="color: #000000">da linha 28</span>
   </li>
-  <li><span style="color: #000000">[3]: gerado pelo componente </span><i><span style="color: #000000">Button </span></i><span style="color: #000000">na linha 29</span>
+  <li><span style="color: #000000">[3]: foi gerado pelo componente </span><i><span style="color: #000000">Button </span></i><span style="color: #000000">da linha 29</span>
   </li>
-  <li><span style="color: #000000">[4]: gerado pelo componente </span><i><span style="color: #000000">Text </span></i><span style="color: #000000">na linha 30</span>
+  <li><span style="color: #000000">[4]: foi gerado pelo componente </span><i><span style="color: #000000">Text </span></i><span style="color: #000000">da linha 30</span>
   </li>
   <li><span style="color: #000000">[5]: um exemplo de execução</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Vamos agora examinar o código ActionScript da página. Este código trata dos eventos da vista.</span></p>
+<p><span style="color: #000000">Vamos agora analisar o código ActionScript da página. Este código gere os eventos da vista.</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:Application</span> xmlns:mx=&quot;<span style="color:#990000">http://www.adobe.com/2006/mxml</span>&quot; layout=&quot;<span style="color:#990000">vertical</span>&quot; creationComplete=&quot;init();&quot;<span style="color:#0000ff">&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#006633">&lt;mx:Script&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        &lt;![CDATA[</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> generated.webservices.Client;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// données</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// dados</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> ws:WsDaoJpaService;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> clients:ArrayCollection;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> init():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on instancie le proxy du service web</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// instancia-se o proxy do serviço web</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                ws=</span><span style="font-weight:bold;color:#0033ff">new</span><span style="color:#000000"> WsDaoJpaService();</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on configure les gestionnaires d&#x27;évts</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// configura-se os gestores de eventos</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                ws.addgetAllClientsEventListener(loadClientsCompleted);</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                ws.addEventListener(FaultEvent.FAULT,loadClientsFault);</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadClients():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on demande la liste des clients</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// solicita-se a lista de clientes</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                ws.getAllClients(</span><span style="font-weight:bold;color:#0033ff">new</span><span style="color:#000000"> GetAllClients());</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadClientsCompleted(event:GetAllClientsResultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on récupère les clients dans le résultat envoyé</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// recuperam-se os clientes no resultado enviado</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                clients=event.result </span><span style="font-weight:bold;color:#0033ff">as</span><span style="color:#000000"> ArrayCollection;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadClientsFault(event:FaultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on affiche le msg d&#x27;erreur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// exibe-se a mensagem de erro</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                txtMsgErreur.text=event.fault.message;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> displayClient(client:Client):String{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on affiche un client</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// exibe-se um cliente</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#0033ff">return</span><span style="color:#000000"> client.nom + </span><span style="font-weight:bold;color:#990000">&quot; &quot;</span><span style="color:#000000"> + client.prenom;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            } </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        ]]&gt;</span></span>
@@ -929,108 +931,108 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:List</span><span style="color:#000000"> dataProvider=&quot;</span><span style="color:#990000">{</span><span style="color:#000000">clients</span><span style="color:#990000">}</span><span style="color:#000000">&quot; labelFunction=&quot;</span><span style="color:#990000">displayClient</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;&lt;/mx:List&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:Button</span><span style="color:#000000"> label=&quot;</span><span style="color:#990000">Afficher les clients</span><span style="color:#000000">&quot; click=&quot;loadClients()&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">txtMsgErreur</span><span style="color:#000000">&quot; width=&quot;</span><span style="color:#990000">454</span><span style="color:#000000">&quot; height=&quot;</span><span style="color:#990000">75</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">Linha 9: </span><i><span style="color: #000000">ws </span></i><span style="color: #000000">refere-se ao proxy C do tipo </span><i><span style="color: #000000">WsDaoJpaService</span></i><span style="color: #000000">, a classe gerada anteriormente que implementa os métodos para aceder ao serviço web remoto.</span>
+  <li><span style="color: #000000">linha 9: </span><i><span style="color: #000000">ws </span></i><span style="color: #000000">irá designar o proxy C do tipo </span><i><span style="color: #000000">WsDaoJpaService</span></i><span style="color: #000000">, a classe gerada anteriormente que implementa os métodos de acesso ao serviço web remoto.</span>
   </li>
-  <li><span style="color: #000000">linha 13: o método </span><i><span style="color: #000000">init </span></i><span style="color: #000000">é executado quando a vista é instanciada (linha 1)</span>
+  <li><span style="color: #000000">linha 13: o método </span><i><span style="color: #000000">init </span></i><span style="color: #000000">executado quando a vista foi instanciada (linha 1)</span>
   </li>
   <li><span style="color: #000000">linha 15: é criada uma instância do proxy C</span>
   </li>
-  <li><span style="color: #000000">linha 17: um manipulador de eventos é associado ao evento «o método assíncrono </span><i><span style="color: #000000">GetAllClients </span></i><span style="color: #000000">foi concluído com sucesso». Para qualquer método </span><i><span style="color: #000000">m </span></i><span style="color: #000000">do serviço web remoto, o proxy C implementa um método </span><i><span style="color: #000000">addmEventListener </span></i><span style="color: #000000">que permite que um manipulador de eventos seja associado ao evento «o método assíncrono </span><i><span style="color: #000000">m </span></i><span style="color: #000000">foi concluído com sucesso». Aqui, a linha 17 indica que o método </span><i><span style="color: #000000">loadClientsCompleted </span></i><span style="color: #000000">na linha 26 deve ser executado quando o cliente Flex tiver recebido a lista de clientes.</span>
+  <li><span style="color: #000000">linha 17: é associado um gestor de eventos ao evento «o método assíncrono </span><i><span style="color: #000000">GetAllClients </span></i><span style="color: #000000">foi concluído com sucesso». Para qualquer método </span><i><span style="color: #000000">m </span></i><span style="color: #000000">do serviço web remoto, o proxy C implementa um método </span><i><span style="color: #000000">addmEventListener </span></i><span style="color: #000000">que permite associar um gestor ao evento «o método assíncrono </span><i><span style="color: #000000">m </span></i><span style="color: #000000">foi concluído com sucesso». Aqui, a linha 17 indica que o método </span><i><span style="color: #000000">loadClientsCompleted </span></i><span style="color: #000000">da linha 26 deve ser executado quando o cliente Flex tiver recebido a lista de clientes.</span>
   </li>
-  <li><span style="color: #000000">Linha 18: Um manipulador de eventos está associado ao evento «um método assíncrono do proxy C foi concluído com falha». Aqui, a linha 18 indica que o método </span><i><span style="color: #000000">loadClientsFault </span></i><span style="color: #000000">na linha 31 deve ser executado sempre que uma solicitação assíncrona do proxy C para o serviço web S falhar. Aqui, a única solicitação que será feita é a que solicita a lista de clientes.</span>
+  <li><span style="color: #000000">linha 18: um manipulador de eventos está associado ao evento «um método assíncrono do proxy C terminou com falha». Aqui, a linha 18 indica que o método </span><i><span style="color: #000000">loadClientsFault </span></i><span style="color: #000000">da linha 31 deve ser executado sempre que uma solicitação assíncrona do proxy C para o serviço web S falhar. Neste caso, a única solicitação que será efetuada é a que pede a lista de clientes.</span>
   </li>
-  <li><span style="color: #000000">Por fim, o método </span><i><span style="color: #000000">init </span></i><span style="color: #000000">na linha 13 instanciou o proxy C e definiu manipuladores de eventos para a solicitação assíncrona que será feita posteriormente.</span>
+  <li><span style="color: #000000">Por fim, o método </span><i><span style="color: #000000">init </span></i><span style="color: #000000">da linha 13 instanciou o proxy C e definiu gestores de eventos para a solicitação assíncrona que será efetuada posteriormente.</span>
   </li>
-  <li><span style="color: #000000">Linha 21: O método executado quando o botão [Exibir Clientes] (linha 44) é clicado</span>
+  <li><span style="color: #000000">linha 21: o método executado ao clicar no botão [Afficher les clients] (linha 44)</span>
   </li>
-  <li><span style="color: #000000">Linha 23: O método assíncrono </span><i><span style="color: #000000">getAllClients </span></i><span style="color: #000000">do proxy C é executado. É-lhe passada uma instância </span><i><span style="color: #000000">GetAllClients </span></i><span style="color: #000000">responsável por encapsular os parâmetros do método remoto chamado. Aqui, não há parâmetros. É criada uma instância vazia. O método </span><i><span style="color: #000000">getAllClients </span></i><span style="color: #000000">é assíncrono. A execução continua sem esperar pelos dados devolvidos pelo servidor. Em particular, o utilizador pode continuar a interagir com a vista. Os eventos acionados pelo utilizador continuarão a ser tratados. Graças ao método </span><i><span style="color: #000000">init</span></i><span style="color: #000000">, sabemos que:</span>
+  <li><span style="color: #000000">linha 23: o método assíncrono </span><i><span style="color: #000000">getAllClients </span></i><span style="color: #000000">do proxy C é executado. É-lhe passada uma instância </span><i><span style="color: #000000">GetAllClients </span></i><span style="color: #000000">encarregada de encapsular os parâmetros do método remoto chamado. Aqui, não há nenhum parâmetro. É criada uma instância vazia. O método </span><i><span style="color: #000000">getAllClients </span></i><span style="color: #000000">é assíncrono. A execução prossegue sem aguardar os dados devolvidos pelo servidor. O utilizador pode, nomeadamente, </span><span style="color: #000000">continuar a interagir com a vista. Os eventos por ele provocados continuarão a ser geridos. Graças ao método </span><i><span style="color: #000000">init</span></i><span style="color: #000000">, sabemos que:</span>
     <ul>
       <li><span style="color: #000000">o método </span><i><span style="color: #000000">loadClientsCompleted </span></i><span style="color: #000000">(linha 26) será executado quando o cliente Flex tiver recebido a lista de clientes</span>
       </li>
-      <li><span style="color: #000000">o método </span><i><span style="color: #000000">loadClientsFault </span></i><span style="color: #000000">(linha 31) será executado se a solicitação terminar em erro. </span>
+      <li><span style="color: #000000">o método </span><i><span style="color: #000000">loadClientsFault </span></i><span style="color: #000000">(linha 31) será executado se a solicitação terminar com um erro. </span>
       </li>
     </ul>
   </li>
-  <li><span style="color: #000000">Linha 28: A lista de clientes é recuperada do evento. Sabemos que o método </span><i><span style="color: #000000">getAllClients </span></i><span style="color: #000000">do serviço web remoto devolve uma lista. Colocamos esta lista no campo </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">na linha 11. É necessária uma conversão de tipo. Uma vez que a lista na linha 43 está ligada ao campo clients, este é notificado de que os seus dados foram alterados. Em seguida, apresenta a lista de clientes. Apresentará cada item da lista </span><i><span style="color: #000000">de clientes </span></i><span style="color: #000000">utilizando o método </span><i><span style="color: #000000">displayClient </span></i><span style="color: #000000">(linha 43).</span>
+  <li><span style="color: #000000">linha 28: a lista de clientes é recuperada no evento. Sabemos que o método </span><i><span style="color: #000000">getAllClients </span></i><span style="color: #000000">do serviço web remoto devolve uma lista. Colocamos essa lista no campo </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">da linha 11. É necessária uma conversão de tipo. Como a lista da linha 43 está associada (Bindable) ao campo «clientes», é notificada de que os seus dados foram alterados. Em seguida, apresenta a lista de clientes. Irá apresentar cada elemento da lista </span><i><span style="color: #000000">clients </span></i><span style="color: #000000">utilizando o método </span><i><span style="color: #000000">displayClient </span></i><span style="color: #000000">(linha 43).</span>
   </li>
-  <li><span style="color: #000000">Linha 36: O método </span><i><span style="color: #000000">displayClient </span></i><span style="color: #000000">aceita um tipo </span><i><span style="color: #000000">Client</span></i><span style="color: #000000">. Deve devolver a cadeia de caracteres que a lista deve apresentar para este cliente. Aqui, o nome e o apelido (linha 38).</span>
+  <li><span style="color: #000000">linha 36: o método </span><i><span style="color: #000000">displayClient </span></i><span style="color: #000000">recebe um tipo </span><i><span style="color: #000000">Client</span></i><span style="color: #000000">. Deve devolver a cadeia de caracteres que a lista deve apresentar para este cliente. Neste caso, o nome e o apelido (linha 38).</span>
   </li>
-  <li><span style="color: #000000">Linha 31: O método executado quando uma solicitação ao serviço web falha. Recebe um parâmetro do tipo </span><i><span style="color: #000000">FaultEvent</span></i><span style="color: #000000">. Esta classe possui um campo</span><i><span style="color: #000000"> `fault` </span></i><span style="color: #000000">que encapsula o erro devolvido pelo servidor. `</span><i><span style="color: #000000">fault.message` </span></i><span style="color: #000000">é a mensagem que acompanha o erro.</span>
+  <li><span style="color: #000000">linha 31: o método executado quando uma solicitação ao serviço web falha. Recebe um parâmetro do tipo </span><i><span style="color: #000000">FaultEvent</span></i><span style="color: #000000">. Esta classe possui um campo </span><i><span style="color: #000000">fault </span></i><span style="color: #000000">que encapsula o erro devolvido pelo servidor. </span><i><span style="color: #000000">fault.message </span></i><span style="color: #000000">é a mensagem que acompanha o erro.</span>
   </li>
-  <li><span style="color: #000000">Linha 33: A mensagem de erro é exibida na caixa de texto prevista para esse efeito.</span>
+  <li><span style="color: #000000">linha 33: a mensagem de erro é apresentada na caixa de texto destinada a esse efeito.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Depois de a aplicação ter sido compilada, o seu código executável encontra-se na pasta [bin-debug] do projeto Flex:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000166000001610C9B8123.png" width="179" height="177" style="display:inline-block; margin:4px;width:4.736cm;height:4.671cm;" class="odt-zoomable" data-zoom-src="images/1000000000000166000001610C9B8123.png" /></td></tr></table>
+<p><span style="color: #000000">Quando a aplicação foi compilada, o seu código executável encontra-se na pasta [bin-debug] do projeto Flex:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000166000001610C9B8123.png" width="179" height="177" style="display:inline-block; margin:4px;width:4.736cm;height:4.671cm;" class="odt-zoomable" data-zoom-src="images/1000000000000166000001610C9B8123.png" /></td></tr></table>
 
 <p><span style="color: #000000">Acima,</span></p>
 <ul>
-  <li><span style="color: #000000">o ficheiro [rdvmedecins01.html] representa o ficheiro HTML que o navegador irá solicitar ao servidor web para obter o cliente Flex</span>
+  <li><span style="color: #000000">o ficheiro [rdvmedecins01.html] representa o ficheiro HTML que será solicitado pelo navegador ao servidor web para obter o cliente Flex</span>
   </li>
-  <li><span style="color: #000000">o ficheiro [rdvmedecins01.swf] é o binário do cliente Flex que será incorporado na página HTML enviada ao navegador e, em seguida, executado pelo plugin Flash Player do navegador.</span>
+  <li><span style="color: #000000">o ficheiro [rdvmedecins01.swf] é o binário do cliente Flex que será encapsulado na página HTML enviada ao navegador e, posteriormente, executado pelo plugin Flash Player deste.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Estamos prontos para executar o cliente Flex. Primeiro, precisamos de configurar o ambiente de execução necessário para o mesmo. Voltemos à arquitetura cliente/servidor que testámos:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000056A0000011C27005F16.png" width="680" height="139" style="display:inline-block; margin:4px;width:17.997cm;height:3.688cm;" class="odt-zoomable" data-zoom-src="images/100000000000056A0000011C27005F16.png" /></td></tr></table>
+<p><span style="color: #000000">Estamos prontos para executar o cliente Flex. Antes disso, temos de configurar o ambiente de execução necessário para o mesmo. Voltemos à arquitetura cliente/servidor testada:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000056A0000011C27005F16.png" width="680" height="139" style="display:inline-block; margin:4px;width:17.997cm;height:3.687cm;" class="odt-zoomable" data-zoom-src="images/100000000000056A0000011C27005F16.png" /></td></tr></table>
 
-<p><strong>Lado do servidor</strong><span style="color: #000000">:</span></p>
+<p><strong>Do lado do servidor</strong><span style="color: #000000">:</span></p>
 <ul>
-  <li><span style="color: #000000">Inicie o SGBD MySQL</span>
+  <li><span style="color: #000000">inicie o SGBD MySQL</span>
   </li>
-  <li><span style="color: #000000">Inicie o servidor GlassFish</span>
+  <li><span style="color: #000000">iniciar o servidor Glassfish</span>
   </li>
-  <li><span style="color: #000000">Implemente o serviço web JEE para marcações, caso ainda não esteja implementado</span>
+  <li><span style="color: #000000">implementar o serviço web JEE de compromissos, caso ainda não esteja implementado</span>
   </li>
-  <li><span style="color: #000000">Opcionalmente, teste um dos clientes anteriores para verificar se tudo está a funcionar corretamente no lado do servidor.</span>
-  </li>
-</ul>
-
-<p><strong>Lado do cliente</strong><span style="color: #000000">:</span></p>
-<p><span style="color: #000000">Inicie o servidor Apache que irá hospedar a aplicação Flex. Aqui estamos a utilizar a ferramenta </span><em><span style="color: #000000">Wamp</span></em><span style="color: #000000">. Com esta ferramenta, podemos atribuir um alias à pasta [bin-debug] do projeto Flex.</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000515000001546290F22B.png" width="651" height="170" style="display:inline-block; margin:4px;width:17.212cm;height:4.498cm;" class="odt-zoomable" data-zoom-src="images/1000000000000515000001546290F22B.png" /></td></tr></table>
-
-<ul>
-  <li><span style="color: #000000">O ícone do Wamp encontra-se na parte inferior do ecrã [1]</span>
-  </li>
-  <li><span style="color: #000000">Clique com o botão esquerdo do rato no ícone </span><i>do Wamp</i><span style="color: #000000">, selecione a opção </span><i>Apache </i><span style="color: #000000">[2] / </span><i>Diretórios de alias </i><span style="color: #000000">[3, 4]</span>
-  </li>
-  <li><span style="color: #000000">Selecione a opção [5]: </span><i>Adicionar um alias</i>
+  <li><span style="color: #000000">se necessário, testar um dos clientes anteriores para verificar se tudo está a funcionar corretamente no lado do servidor.</span>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004A5000000E45E640BC3.png" width="595" height="114" style="display:inline-block; margin:4px;width:15.73cm;height:3.016cm;" class="odt-zoomable" data-zoom-src="images/10000000000004A5000000E45E640BC3.png" /></td></tr></table>
+<p><strong>Do lado do cliente</strong><span style="color: #000000">:</span></p>
+<p><span style="color: #000000">Iniciar o servidor Apache ao qual será solicitada a aplicação Flex. Aqui, utilizamos a ferramenta </span><em><span style="color: #000000">Wamp</span></em><span style="color: #000000">. Com esta ferramenta, podemos associar um alias à pasta [bin-debug] do projeto Flex.</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000515000001546290F22B.png" width="651" height="170" style="display:inline-block; margin:4px;width:17.212cm;height:4.498cm;" class="odt-zoomable" data-zoom-src="images/1000000000000515000001546290F22B.png" /></td></tr></table>
 
 <ul>
-  <li><span style="color: #000000">Em [6], atribua um alias (qualquer nome) à aplicação web que será executada</span>
+  <li><span style="color: #000000">o ícone do Wamp encontra-se na parte inferior do ecrã [1]</span>
   </li>
-  <li><span style="color: #000000">Em [7], especifique a raiz da aplicação web que utilizará este alias: trata-se da pasta [bin-debug] do projeto Flex que acabámos de compilar.</span>
+  <li><span style="color: #000000">com um clique do botão esquerdo no ícone </span><i>Wamp</i><span style="color: #000000">, selecione a opção </span><i>Apache </i><span style="color: #000000">[2] / </span><i>Alias Directories </i><span style="color: #000000">[3, 4]</span>
+  </li>
+  <li><span style="color: #000000">selecione a opção [5]: </span><i>Adicionar um alias</i>
   </li>
 </ul>
 
-<p><span style="color: #000000">Vamos rever a estrutura da pasta [bin-debug] no projeto Flex:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002A20000016A72845621.png" width="337" height="181" style="display:inline-block; margin:4px;width:8.916cm;height:4.789cm;" class="odt-zoomable" data-zoom-src="images/10000000000002A20000016A72845621.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004A5000000E45E640BC3.png" width="595" height="114" style="display:inline-block; margin:4px;width:15.73cm;height:3.016cm;" class="odt-zoomable" data-zoom-src="images/10000000000004A5000000E45E640BC3.png" /></td></tr></table>
 
-<p><span style="color: #000000">O ficheiro [rdvmedecins01.html] é o ficheiro HTML da aplicação Flex. Graças ao alias que acabámos de criar para a pasta [bin-debug], este ficheiro pode ser acedido através do URL [http://localhost/rdvmedecins/rdvmedecins01.html]. Acedemos a este URL num navegador com o plugin Flash Player versão 9 ou superior:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004E9000001D9BE7DF49B.png" width="629" height="237" style="display:inline-block; margin:4px;width:16.63cm;height:6.258cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E9000001D9BE7DF49B.png" /></td></tr></table>
+<ul>
+  <li><span style="color: #000000">em [6], atribuir um alias (qualquer nome) à aplicação web que vai ser executada</span>
+  </li>
+  <li><span style="color: #000000">em [7], indicar a raiz da aplicação web que terá esse alias: trata-se da pasta [bin-debug] do projeto Flex que acabámos de criar.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Recorde-se a estrutura da pasta [bin-debug] do projeto Flex:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002A20000016A72845621.png" width="337" height="181" style="display:inline-block; margin:4px;width:8.916cm;height:4.789cm;" class="odt-zoomable" data-zoom-src="images/10000000000002A20000016A72845621.png" /></td></tr></table>
+
+<p><span style="color: #000000">O ficheiro [rdvmedecins01.html] é o ficheiro HTML da aplicação Flex. Graças ao alias que acabámos de criar na pasta [bin-debug], este ficheiro poderá ser acedido através do URL [http://localhost/rdvmedecins/rdvmedecins01.html]. Acedemos a esta URL num navegador que tenha instalado o plugin Flash Player versão 9 ou superior:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004E9000001D9BE7DF49B.png" width="629" height="237" style="display:inline-block; margin:4px;width:16.63cm;height:6.258cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E9000001D9BE7DF49B.png" /></td></tr></table>
 
 <ul>
   <li><span style="color: #000000">em [1], a URL da aplicação Flex</span>
   </li>
   <li><span style="color: #000000">em [2], solicitamos a lista de clientes</span>
   </li>
-  <li><span style="color: #000000">em [3], o resultado obtido quando tudo funciona corretamente</span>
+  <li><span style="color: #000000">em [3], o resultado obtido quando tudo corre bem</span>
   </li>
-  <li><span style="color: #000000">em [4], o resultado obtido quando solicitamos a lista de clientes, mesmo que o serviço web tenha sido interrompido.</span>
+  <li><span style="color: #000000">em [4], o resultado obtido quando solicitamos a exibição dos clientes, embora o serviço web tenha sido interrompido.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Talvez esteja curioso para ver o código-fonte da página HTML recebida </span></p>
+<p><span style="color: #000000">Talvez tenha curiosidade em ver o código-fonte da página HTML recebida </span></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
@@ -1096,7 +1098,7 @@
 <span class="normal"><a href="#__codelineno-0-63">63</a></span>
 <span class="normal"><a href="#__codelineno-0-64">64</a></span>
 <span class="normal"><a href="#__codelineno-0-65">65</a></span>
-<span class="normal"><a href="#__codelineno-0-66">66</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="o">&lt;!--</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">url</span><span class="o">=</span><span class="p">(</span><span class="mi">0014</span><span class="p">)</span><span class="n">about</span><span class="p">:</span><span class="n">internet</span><span class="w"> </span><span class="o">--&gt;</span>
+<span class="normal"><a href="#__codelineno-0-66">66</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="o">&lt;!--</span><span class="w"> </span><span class="n">guardado</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">partir</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">url</span><span class="o">=</span><span class="p">(</span><span class="mi">0014</span><span class="p">)</span><span class="n">about</span><span class="p">:</span><span class="n">internet</span><span class="w"> </span><span class="o">--&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="o">&lt;</span><span class="n">html</span><span class="w"> </span><span class="n">lang</span><span class="o">=</span><span class="s">&quot;en&quot;</span><span class="o">&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="o">&lt;!--</span><span class="w"> </span>
@@ -1112,9 +1114,9 @@
 <a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="o">&lt;</span><span class="n">head</span><span class="o">&gt;</span>
 <a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="o">&lt;</span><span class="n">meta</span><span class="w"> </span><span class="n">http</span><span class="o">-</span><span class="n">equiv</span><span class="o">=</span><span class="s">&quot;Content-Type&quot;</span><span class="w"> </span><span class="n">content</span><span class="o">=</span><span class="s">&quot;text/html; charset=utf-8&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
 <a id="__codelineno-0-16" name="__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="o">&lt;!--</span><span class="w">  </span><span class="n">BEGIN</span><span class="w"> </span><span class="n">Browser</span><span class="w"> </span><span class="n">History</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="n">section</span><span class="w"> </span><span class="o">--&gt;</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="o">&lt;!--</span><span class="w">   </span><span class="n">BEGIN</span><span class="w"> </span><span class="n">Secção</span><span class="w"> </span><span class="err">«</span><span class="n">Histórico</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">navegador</span><span class="err">»</span><span class="w"> </span><span class="n">obrigatória</span><span class="w"> </span><span class="o">--&gt;</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="o">&lt;</span><span class="n">link</span><span class="w"> </span><span class="n">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&quot;text/css&quot;</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="s">&quot;history/history.css&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="o">&lt;!--</span><span class="w">  </span><span class="n">END</span><span class="w"> </span><span class="n">Browser</span><span class="w"> </span><span class="n">History</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="n">section</span><span class="w"> </span><span class="o">--&gt;</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="o">&lt;!--</span><span class="w">   </span><span class="n">END</span><span class="w"> </span><span class="n">Secção</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">requer</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">histórico</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">navegador</span><span class="w"> </span><span class="o">--&gt;</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20"></a>
 <a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="o">&lt;</span><span class="n">title</span><span class="o">&gt;&lt;/</span><span class="n">title</span><span class="o">&gt;</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="o">&lt;</span><span class="n">script</span><span class="w"> </span><span class="n">src</span><span class="o">=</span><span class="s">&quot;AC_OETags.js&quot;</span><span class="w"> </span><span class="n">language</span><span class="o">=</span><span class="s">&quot;javascript&quot;</span><span class="o">&gt;&lt;/</span><span class="n">script</span><span class="o">&gt;</span>
@@ -1122,12 +1124,12 @@
 <a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="o">&lt;</span><span class="n">script</span><span class="w"> </span><span class="n">language</span><span class="o">=</span><span class="s">&quot;JavaScript&quot;</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&quot;text/javascript&quot;</span><span class="o">&gt;</span>
 <a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="o">&lt;!--</span>
 <a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="c1">// -----------------------------------------------------------------------------</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="c1">// Globals</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="c1">// Major version of Flash required</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="c1">// Variáveis globais</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="c1">// É necessária uma versão principal do Flash</span>
 <a id="__codelineno-0-29" name="__codelineno-0-29"></a><span class="kt">var</span><span class="w"> </span><span class="n">requiredMajorVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="c1">// Minor version of Flash required</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="c1">// É necessária uma versão secundária do Flash</span>
 <a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="kt">var</span><span class="w"> </span><span class="n">requiredMinorVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="c1">// Minor version of Flash required</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="c1">// Versão secundária do Flash necessária</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="kt">var</span><span class="w"> </span><span class="n">requiredRevision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">124</span><span class="p">;</span>
 <a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="c1">// -----------------------------------------------------------------------------</span>
 <a id="__codelineno-0-35" name="__codelineno-0-35"></a><span class="c1">// --&gt;</span>
@@ -1137,7 +1139,7 @@
 <a id="__codelineno-0-39" name="__codelineno-0-39"></a><span class="o">&lt;</span><span class="n">body</span><span class="w"> </span><span class="n">scroll</span><span class="o">=</span><span class="s">&quot;no&quot;</span><span class="o">&gt;</span>
 <a id="__codelineno-0-40" name="__codelineno-0-40"></a><span class="o">&lt;</span><span class="n">script</span><span class="w"> </span><span class="n">language</span><span class="o">=</span><span class="s">&quot;JavaScript&quot;</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&quot;text/javascript&quot;</span><span class="o">&gt;</span>
 <a id="__codelineno-0-41" name="__codelineno-0-41"></a><span class="o">&lt;!--</span>
-<a id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="c1">// Version check for the Flash Player that has the ability to start Player Product Install (6.0r65)</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="c1">// Verificação da versão do Flash Player com capacidade para iniciar a instalação do produto (6.0r65)</span>
 <a id="__codelineno-0-43" name="__codelineno-0-43"></a><span class="p">....</span>
 <a id="__codelineno-0-44" name="__codelineno-0-44"></a><span class="c1">// --&gt;</span>
 <a id="__codelineno-0-45" name="__codelineno-0-45"></a><span class="o">&lt;/</span><span class="n">script</span><span class="o">&gt;</span>
@@ -1163,22 +1165,22 @@
 <a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="o">&lt;/</span><span class="n">body</span><span class="o">&gt;</span>
 <a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="o">&lt;/</span><span class="n">html</span><span class="o">&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p><span style="color: #000000">O corpo da página começa na linha 39. Não contém HTML padrão, mas sim um objeto (linha 47) do tipo &quot;application/x-shockwave-flash&quot; (linha 60). Este é o ficheiro [rdvmedecins01.swf] (linha 54) que se encontra na pasta [bin-debug] do projeto Flex. É um ficheiro de grande dimensão: aproximadamente 600 KB para este exemplo simples.</span></p>
+<p><span style="color: #000000">O corpo da página começa na linha 39. Não contém HTML clássico, mas sim um objeto (linha 47) do tipo «application/x-shockwave-flash» (linha 60). Trata-se do ficheiro [rdvmedecins01.swf] (linha 54), que pode ser visto na pasta [bin-debug] do projeto Flex. É um ficheiro de tamanho considerável: cerca de 600 K para este exemplo simples.</span></p>
 <h2 id="62-um-segundo-cliente-flex">6.2. <span style="color: #4f81bd">Um segundo cliente Flex</span></h2>
-<p><span style="color: #000000">O segundo cliente Flex não utilizará o proxy C gerado para o primeiro. Pretendemos demonstrar que este passo não é essencial, apesar de oferecer vantagens em relação à abordagem que iremos apresentar aqui.</span></p>
+<p><span style="color: #000000">O segundo cliente Flex não irá utilizar o proxy C gerado para o primeiro. Pretendemos demonstrar que esta etapa não é indispensável, embora apresente vantagens em relação à que será apresentada aqui.</span></p>
 <p><span style="color: #000000">O projeto evolui da seguinte forma:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004A800000215A95C6F33.png" width="596" height="266" style="display:inline-block; margin:4px;width:15.769cm;height:7.05cm;" class="odt-zoomable" data-zoom-src="images/10000000000004A800000215A95C6F33.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004A800000215A95C6F33.png" width="596" height="267" style="display:inline-block; margin:4px;width:15.769cm;height:7.052cm;" class="odt-zoomable" data-zoom-src="images/10000000000004A800000215A95C6F33.png" /></td></tr></table>
 
 <ul>
-  <li><span style="color: #000000">em [1] a nova aplicação Flex</span>
+  <li><span style="color: #000000">em [1], a nova aplicação Flex</span>
   </li>
-  <li><span style="color: #000000">em [2] os executáveis associados</span>
+  <li><span style="color: #000000">em [2], os executáveis que lhe estão associados</span>
   </li>
-  <li><span style="color: #000000">em [3] a nova vista: iremos apresentar a lista de médicos.</span>
+  <li><span style="color: #000000">em [3], a nova vista: vamos apresentar a lista de médicos.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">O código MXML para a aplicação [rdvmedecins02.mxml] é o seguinte:</span></p>
+<p><span style="color: #000000">O código MXML da aplicação [rdvmedecins02.mxml] é o seguinte:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:Application</span><span style="color:#000000"> xmlns:mx=&quot;</span><span style="color:#990000">http://www.adobe.com/2006/mxml</span><span style="color:#000000">&quot; layout=&quot;</span><span style="color:#990000">vertical</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
@@ -1187,31 +1189,31 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.events.ResultEvent;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.events.FaultEvent;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.collections.ArrayCollection;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// données</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// dados</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> medecins:ArrayCollection;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadMedecins():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on demande la liste des médecins</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// Solicita-se a lista de médicos</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                wsrdvmedecins.getAllMedecins.send();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadMedecinsCompleted(event:ResultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on récupère les médecins</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// Recuperam-se os médicos</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                medecins=event.result </span><span style="font-weight:bold;color:#0033ff">as</span><span style="color:#000000"> ArrayCollection;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadMedecinsFault(event:FaultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// on affiche le msg d&#x27;erreur</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// exibe a mensagem de erro</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                txtMsgErreur.text=event.fault.message;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            } </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// affichage d&#x27;un médecin</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// exibição de um médico</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> displayMedecin(medecin:Object):String{</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#0033ff">return</span><span style="color:#000000"> medecin.nom + </span><span style="font-weight:bold;color:#990000">&quot; &quot;</span><span style="color:#000000"> + medecin.prenom;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            } </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        ]]&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#006633">&lt;/mx:Script&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:WebService</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">wsrdvmedecins</span><span style="color:#000000">&quot; </span></span></span>
@@ -1225,27 +1227,27 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:List</span><span style="color:#000000"> dataProvider=&quot;</span><span style="color:#990000">{</span><span style="color:#000000">medecins</span><span style="color:#990000">}</span><span style="color:#000000">&quot; labelFunction=&quot;</span><span style="color:#990000">displayMedecin</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;&lt;/mx:List&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:Button</span><span style="color:#000000"> label=&quot;</span><span style="color:#990000">Afficher les médecins</span><span style="color:#000000">&quot; click=&quot;loadMedecins()&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">txtMsgErreur</span><span style="color:#000000">&quot; width=&quot;</span><span style="color:#990000">300</span><span style="color:#000000">&quot; height=&quot;</span><span style="color:#990000">113</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">&lt;/mx:Application&gt;</span></span>
 </code></pre></div>
 
-<p><span style="color: #000000">Iremos comentar apenas as novas funcionalidades:</span></p>
+<p><span style="color: #000000">Iremos comentar apenas as novidades:</span></p>
 <ul>
-  <li><span style="color: #000000">linhas 42–45: a nova vista. É idêntica à anterior, exceto pelo facto de ter sido adaptada para apresentar médicos em vez de clientes.</span>
+  <li><span style="color: #000000">linhas 42 - 45: a nova vista. É idêntica à anterior, exceto pelo facto de ter sido adaptada para apresentar os médicos em vez dos clientes.</span>
   </li>
-  <li><span style="color: #000000">linhas 35–41: O serviço web é descrito aqui por uma tag &lt;</span><b><span style="color: #000000">mx:WebService</span></b><span style="color: #000000">&gt; (linha 35). O proxy C utilizado na versão anterior já não é utilizado aqui.</span>
+  <li><span style="color: #000000">linhas 35-41: o serviço web é aqui descrito por uma baliza &lt;</span><b><span style="color: #000000">mx:WebService</span></b><span style="color: #000000">&gt; (linha 35). O proxy C utilizado na versão anterior já não é utilizado aqui.</span>
   </li>
   <li><span style="color: #000000">linha 35: o atributo </span><i><span style="color: #000000">id </span></i><span style="color: #000000">atribui um nome ao serviço web.</span>
   </li>
-  <li><span style="color: #000000">linha 36: o atributo </span><i><span style="color: #000000">wsdl </span></i><span style="color: #000000">especifica o URI do ficheiro WSDL do serviço web. Este é o mesmo URI utilizado pelo cliente anterior e definido na secção</span><a href="#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a><span style="color: #000000">.</span>
+  <li><span style="color: #000000">linha 36: o atributo </span><i><span style="color: #000000">wsdl </span></i><span style="color: #000000">indica a URI do ficheiro WSDL do serviço web. Trata-se da mesma URI utilizada pelo cliente anterior e definida no parágrafo</span><a href="o-servico-web-j2ee-para-marcacao-de-consultas.html#uri-service-web"><u><span style="color: #0563c1"> 4.10.2</span></u></a><span style="color: #000000">.</span>
   </li>
-  <li><span style="color: #000000">Linhas 37–40: definem um método do serviço web remoto utilizando a tag &lt;</span><i><span style="color: #000000">mx:operation</span></i><span style="color: #000000">&gt;</span>
+  <li><span style="color: #000000">linhas 37-40: definem um método do serviço web remoto através da baliza &lt;</span><i><span style="color: #000000">mx:operation</span></i><span style="color: #000000">&gt;</span>
   </li>
-  <li><span style="color: #000000">Linha 37: O método referenciado é definido pelo atributo </span><i><span style="color: #000000">name</span></i><span style="color: #000000">. Aqui referenciamos o método remoto </span><i><span style="color: #000000">getAllMedecins</span></i><span style="color: #000000">.</span>
+  <li><span style="color: #000000">linha 37: o método referenciado é definido pelo atributo </span><i><span style="color: #000000">name</span></i><span style="color: #000000">. Aqui, referenciamos o método remoto </span><i><span style="color: #000000">getAllMedecins</span></i><span style="color: #000000">.</span>
   </li>
-  <li><span style="color: #000000">Linha 38: definimos os métodos a serem executados se a operação for bem-sucedida (atributo </span><i><span style="color: #000000">result</span></i><span style="color: #000000">) e se falhar (atributo </span><i><span style="color: #000000">fault</span></i><span style="color: #000000">).</span>
+  <li><span style="color: #000000">linha 38: definem-se os métodos a executar em caso de sucesso da operação (atributo </span><i><span style="color: #000000">result</span></i><span style="color: #000000">) e em caso de falha (atributo </span><i><span style="color: #000000">fault</span></i><span style="color: #000000">).</span>
   </li>
-  <li><span style="color: #000000">Linha 39: a tag &lt;</span><i><span style="color: #000000">mx:request</span></i><span style="color: #000000">&gt; é utilizada para definir os parâmetros da operação. Aqui, o método remoto </span><i><span style="color: #000000">getAllMedecins </span></i><span style="color: #000000">não tem parâmetros, pelo que o deixamos em branco. Para um método que aceita os parâmetros </span><i><span style="color: #000000">param1 </span></i><span style="color: #000000">e </span><i><span style="color: #000000">param2</span></i><span style="color: #000000">, escreveríamos:</span>
+  <li><span style="color: #000000">linha 39: a baliza &lt;</span><i><span style="color: #000000">mx:request</span></i><span style="color: #000000">&gt; serve para definir os parâmetros da operação. Neste caso, o método remoto </span><i><span style="color: #000000">getAllMedecins </span></i><span style="color: #000000">não tem parâmetros, pelo que não indicamos nada. Para um método que admita os parâmetros </span><i><span style="color: #000000">param1 </span></i><span style="color: #000000">e </span><i><span style="color: #000000">param2</span></i><span style="color: #000000">, escrever-se-ia:</span>
   </li>
 </ul>
 
@@ -1254,20 +1256,20 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    &lt;param1&gt;{param1}&lt;/param1&gt;
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>&lt;/mx:Request&gt;
 </code></pre></div>
-<p><span style="color: #000000">onde </span><em><span style="color: #000000">param1 </span></em><span style="color: #000000">e </span><em><span style="color: #000000">param2 </span></em><span style="color: #000000">seriam variáveis declaradas e inicializadas dentro da tag &lt;mx:Script&gt;</span></p>
+<p><span style="color: #000000">onde </span><em><span style="color: #000000">param1 </span></em><span style="color: #000000">e </span><em><span style="color: #000000">param2 </span></em><span style="color: #000000">seriam variáveis declaradas e inicializadas na baliza &lt;mx:Script&gt;</span></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">[</span><span class="nx">Bindable</span><span class="p">]</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kr">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nx">param1</span><span class="o">:</span><span class="nx">Type1</span><span class="p">;</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">[</span><span class="nx">Bindable</span><span class="p">]</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kr">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nx">param2</span><span class="o">:</span><span class="nx">Type2</span><span class="p">;</span>
 </code></pre></div>
-<p><span style="color: #000000">Dentro da tag &lt;</span><em><span style="color: #000000">mx:Script</span></em><span style="color: #000000">&gt;, existe código ActionScript semelhante ao estudado no cliente anterior. A única diferença é o método </span><em><span style="color: #000000">loadMedecins </span></em><span style="color: #000000">nas linhas 13–16. É a forma como o método remoto [getAllMedecins] é chamado que difere:</span></p>
+<p><span style="color: #000000">Na baliza &lt;</span><em><span style="color: #000000">mx:Script</span></em><span style="color: #000000">&gt; encontra-se código ActionScript semelhante ao analisado no cliente anterior. A única diferença reside no método </span><em><span style="color: #000000">loadMedecins, </span></em><span style="color: #000000">nas linhas 13 a 16. O que difere é o modo de chamada do método remoto [getAllMedecins]:</span></p>
 <ul>
-  <li><span style="color: #000000">linha 15: utilizamos o serviço web [wsrdvmedecins] definido na linha 35 e a sua operação [getAllMedecins] definida na linha 37. Para executar esta operação, utiliza-se o método </span><b><span style="color: #000000">send</span></b><span style="color: #000000">. Este inicia a chamada assíncrona ao método </span><i><span style="color: #000000">getAllMedecins </span></i><span style="color: #000000">do serviço web definido na linha 35. O método </span><i><span style="color: #000000">send </span></i><span style="color: #000000">efetuará a chamada com os parâmetros definidos pela tag &lt;</span><i><span style="color: #000000">mx:request</span></i><span style="color: #000000">&gt; na linha 39. Aqui, não há parâmetros. Se o método tivesse os parâmetros </span><i><span style="color: #000000">param1 </span></i><span style="color: #000000">e </span><i><span style="color: #000000">param2</span></i><span style="color: #000000">, o script </span><i><span style="color: #000000">loadMedecins </span></i><span style="color: #000000">teria atribuído valores a esses parâmetros antes de chamar o método </span><i><span style="color: #000000">send</span></i><span style="color: #000000">.</span>
+  <li><span style="color: #000000">linha 15: utiliza-se o serviço web [wsrdvmedecins] definido na linha 35 e a sua operação [getAllMedecins] definida na linha 37. Para executar esta operação, utiliza-se o método </span><b><span style="color: #000000">send</span></b><span style="color: #000000">. É este método que inicia a chamada assíncrona do método </span><i><span style="color: #000000">getAllMedecins </span></i><span style="color: #000000">do serviço web definido na linha 35. O método </span><i><span style="color: #000000">send </span></i><span style="color: #000000">efetuará a chamada com os parâmetros definidos pela baliza &lt;</span><i><span style="color: #000000">mx:request</span></i><span style="color: #000000">&gt; da linha 39. Neste caso, não há parâmetros. Se o método tivesse os parâmetros </span><i><span style="color: #000000">param1 </span></i><span style="color: #000000">e </span><i><span style="color: #000000">param2</span></i><span style="color: #000000">, o script </span><i><span style="color: #000000">loadMedecins </span></i><span style="color: #000000">teria atribuído valores a esses parâmetros antes de chamar o método </span><i><span style="color: #000000">send</span></i><span style="color: #000000">.</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Resta apenas testar esta nova aplicação:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001090000014E854DFB8E.png" width="186" height="234" style="display:inline-block; margin:4px;width:4.911cm;height:6.189cm;" class="odt-zoomable" data-zoom-src="images/10000000000001090000014E854DFB8E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span style="color: #000000">Resta-nos apenas testar esta nova aplicação:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001090000014E854DFB8E.png" width="186" height="234" style="display:inline-block; margin:4px;width:4.911cm;height:6.189cm;" class="odt-zoomable" data-zoom-src="images/10000000000001090000014E854DFB8E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 
 

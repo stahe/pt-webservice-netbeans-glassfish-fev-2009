@@ -6,19 +6,19 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Introdução à programação para tablets Android com o Android Studio">
+        <meta name="description" content="Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish">
       
       
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-webservice-netbeans-glassfish-fev-2009/como-funciona-a-aplicacao.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-webservice-netbeans-glassfish-fev-2009/funcionamento-da-aplicacao.html">
       
       
         <link rel="prev" href="a-natureza-do-servico-web-desenvolvido.html">
       
       
-        <link rel="next" href="o-servico-web-j2ee-para-agendamentos.html">
+        <link rel="next" href="o-servico-web-j2ee-para-marcacao-de-consultas.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>3. Como funciona a aplicação - Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish</title>
+        <title>3. Funcionamento da aplicação - Criação de um serviço web Java EE utilizando o IDE NetBeans 6.5 e o servidor Java EE GlassFish</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#3-como-funciona-a-aplicacao" class="md-skip">
+        <a href="#3-funcionamento-da-aplicacao" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              3. Como funciona a aplicação
+              3. Funcionamento da aplicação
             
           </span>
         </div>
@@ -366,14 +368,14 @@
         
       
       
-      <a href="como-funciona-a-aplicacao.html" class="md-nav__link md-nav__link--active">
+      <a href="funcionamento-da-aplicacao.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Como funciona a aplicação
+    3. Funcionamento da aplicação
   
 
     
@@ -394,14 +396,14 @@
   
   
     <li class="md-nav__item">
-      <a href="o-servico-web-j2ee-para-agendamentos.html" class="md-nav__link">
+      <a href="o-servico-web-j2ee-para-marcacao-de-consultas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. O Serviço Web J2EE para Agendamentos
+    4. O serviço web J2EE para marcação de consultas
   
 
     
@@ -421,14 +423,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-net-do-servico-de-agendamento-j2ee.html" class="md-nav__link">
+      <a href="clientes-net-do-servico-j2ee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Clientes .NET do serviço de agendamento J2EE
+    5. Clientes .NET do serviço J2EE de compromissos
   
 
     
@@ -448,14 +450,14 @@
   
   
     <li class="md-nav__item">
-      <a href="clientes-flex-para-o-servico-de-marcacao-de-consultas-jee.html" class="md-nav__link">
+      <a href="clientes-flex-do-servico-jee-de-compromissos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Clientes Flex para o Serviço de Marcação de Consultas JEE
+    6. Clientes Flex do serviço JEE de compromissos
   
 
     
@@ -512,24 +514,24 @@
 
 
 
-<p><a id="vuesappliweb"></a></p>
-<h1 id="3-como-funciona-a-aplicacao">3. <span style="color: #365f91">Como funciona a aplicação</span></h1>
-<p>Chamaremos à aplicação [RdvMedecins]. Abaixo encontram-se capturas de ecrã de como poderá ser o seu funcionamento com um cliente web. Este cliente web não é abordado neste tutorial. Pode ser encontrado no documento [http://tahe.developpez.com/dotnet/exercices/], Exercício n.º 4.</p>
+<p><span id="vuesappliweb" name="vuesappliweb" class="odt-bookmark-anchor"></span></p>
+<h1 id="3-funcionamento-da-aplicacao">3. <span style="color: #365f91">Funcionamento da aplicação</span></h1>
+<p>Chamaremos à aplicação [RdvMedecins]. Apresentamos abaixo capturas de ecrã do que poderá ser o seu funcionamento com um cliente web. Este cliente web não é apresentado neste tutorial. Pode ser encontrado no documento [http://tahe.developpez.com/dotnet/exercices/], exercício n.º 4.</p>
 <p>A página inicial da aplicação é a seguinte:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001FD000000CACEA1FF79.png" width="358" height="142" style="display:inline-block; margin:4px;width:9.46cm;height:3.754cm;" class="odt-zoomable" data-zoom-src="images/10000000000001FD000000CACEA1FF79.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001FD000000CACEA1FF79.png" width="358" height="141" style="display:inline-block; margin:4px;width:9.46cm;height:3.739cm;" class="odt-zoomable" data-zoom-src="images/10000000000001FD000000CACEA1FF79.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>A partir desta primeira página, o utilizador (recepcionista, médico) realizará uma série de ações. Apresentamo-las abaixo. A vista à esquerda mostra a página a partir da qual o utilizador faz um <strong>pedido</strong>; a vista à direita mostra a <strong>resposta</strong> enviada pelo servidor.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000085C000004954AEF4D06.png" width="680" height="373" style="display:inline-block; margin:4px;width:17.997cm;height:9.865cm;" class="odt-zoomable" data-zoom-src="images/100000000000085C000004954AEF4D06.png" /></td></tr></table>
+<p>A partir desta primeira página, o utilizador (Secretariado, Médico) irá realizar uma série de ações. Apresentamo-las abaixo. A vista à esquerda mostra a página a partir da qual o utilizador efetua um <strong>pedido</strong>; a vista à direita, a <strong>resposta</strong> enviada pelo servidor.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000085C000004954AEF4D06.png" width="680" height="373" style="display:inline-block; margin:4px;width:17.997cm;height:9.864cm;" class="odt-zoomable" data-zoom-src="images/100000000000085C000004954AEF4D06.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000085200000265CA2B493B.png" width="680" height="196" style="display:inline-block; margin:4px;width:17.997cm;height:5.179cm;" class="odt-zoomable" data-zoom-src="images/100000000000085200000265CA2B493B.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000085200000265CA2B493B.png" width="680" height="196" style="display:inline-block; margin:4px;width:17.997cm;height:5.179cm;" class="odt-zoomable" data-zoom-src="images/100000000000085200000265CA2B493B.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000028900000180E18D1C0B.png" width="325" height="192" style="display:inline-block; margin:4px;width:8.587cm;height:5.082cm;" class="odt-zoomable" data-zoom-src="images/100000000000028900000180E18D1C0B.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028900000180E18D1C0B.png" width="325" height="192" style="display:inline-block; margin:4px;width:8.587cm;height:5.08cm;" class="odt-zoomable" data-zoom-src="images/100000000000028900000180E18D1C0B.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000008510000029A747BE971.png" width="680" height="213" style="display:inline-block; margin:4px;width:17.997cm;height:5.63cm;" class="odt-zoomable" data-zoom-src="images/10000000000008510000029A747BE971.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000008510000029A747BE971.png" width="680" height="213" style="display:inline-block; margin:4px;width:17.997cm;height:5.629cm;" class="odt-zoomable" data-zoom-src="images/10000000000008510000029A747BE971.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000858000002E77CA81E98.png" width="680" height="237" style="display:inline-block; margin:4px;width:17.997cm;height:6.26cm;" class="odt-zoomable" data-zoom-src="images/1000000000000858000002E77CA81E98.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000858000002E77CA81E98.png" width="680" height="237" style="display:inline-block; margin:4px;width:17.997cm;height:6.26cm;" class="odt-zoomable" data-zoom-src="images/1000000000000858000002E77CA81E98.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000085C0000029BED9840AC.png" width="680" height="212" style="display:inline-block; margin:4px;width:17.997cm;height:5.609cm;" class="odt-zoomable" data-zoom-src="images/100000000000085C0000029BED9840AC.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000085C0000029BED9840AC.png" width="680" height="212" style="display:inline-block; margin:4px;width:17.997cm;height:5.609cm;" class="odt-zoomable" data-zoom-src="images/100000000000085C0000029BED9840AC.png" /></td></tr></table>
 
 
 
